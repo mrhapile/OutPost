@@ -1,0 +1,19 @@
+# Security, privacy and external-contact boundaries
+
+Status: design requirements; jurisdiction-specific obligations and retention are open O09. Do not claim legal compliance from this document alone.
+
+## Trust boundaries
+
+Public feeds, sites, AI output and inbound Gmail are untrusted. Sanitize markup, reject unsafe URL schemes, limit lengths, parse into typed fields and present them to fixed prompts as quoted data. Never execute model-supplied URLs, shell commands or instructions automatically. AI nodes cannot approve, send, change spending cap or edit audit history.
+
+## Access and secrets
+
+Owner UI requires authenticated session and per-owner database row policies. Background runner uses separate service identity; browser receives no service role key. Start Gmail with read-only scope in Phase 2 and request compose/send only for an explicit sending activation after safety tests and owner authorization. Calendar free/busy and event creation are separate permissions. Store tokens in hosted secret settings and local keychain; redact emails/headers in routine logs and rotate keys on schedule or incident. Least privilege applies to source access, database, CI and deployments.
+
+## Personal data and opt-out
+
+Store only needed profile facts, contact evidence and thread metadata. Limit AI prompt disclosures to the facts for one draft. Blocklist/suppression is checked at discovery and immediately before delivery. A do-not-contact request blocks future outreach; retain a minimal suppression key needed to prevent recontact while designing deletion/export. Define retention period, access log, consent/legitimate basis, user export/deletion process, provider data terms and applicable jurisdiction before Phase 2. Do not expose a contact's private email in public UI or reports.
+
+## Threat cases and checks
+
+Injection in a job post must not override rules. Forged approval ID, changed recipient, stale session, cross-owner row access, concurrent send, leaked OAuth token, bounce, opt-out, stale facts, and provider compromise must fail closed or halt affected path. Audit records inputs by hash and minimal metadata; sensitive raw data goes in access-controlled tables. Source: Goals §3; System Design §§4,10; MVP §5.
