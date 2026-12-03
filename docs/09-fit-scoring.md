@@ -15,3 +15,7 @@ Drop before an AI call if the post asks for 3+ years or says senior, staff, lead
 | 1 | Senior/wrong field or disqualifying hard requirement | Hidden with reason. |
 
 Triage output must be typed and versioned. Score 4–5 drafts are still blocked if company/contact facts are missing. An owner override records who, why, when and original score; it never overrides fabricated claims or explicit opt-outs. Test fixtures include 4+ years senior, “student founder's office”, remote-only vs Pune-only, role missing experience requirement, ambiguous part-time hours, skill gap, and inferred signal. Source: Goals §5; Feature Book #4; System Design §5.
+
+## Relative chance-to-progress presentation
+
+The owner wants to prioritize leads with a larger or smaller chance of progressing. Present an explainable tier (`strong fit`, `possible`, `stretch`, `ineligible`, `insufficient evidence`) based on confirmed eligibility, skill match, location, availability and post freshness. Keep evidence confidence and contact availability separate. Do **not** invent numerical acceptance probabilities or treat a reply as an offer. Calibrate any future probabilities only against enough recorded outcomes with cohort size and uncertainty. See `25-lead-ranking-and-compensation.md`.

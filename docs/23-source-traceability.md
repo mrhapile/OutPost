@@ -39,3 +39,7 @@ Source PDFs are identified by title and page/section. This map links their conse
 - PDF name, sender and project examples are not confirmed owner data: O01–O03.
 
 The PDF's illustrative Acme and Riya examples are omitted from operative data. No source hard rule is intentionally excluded; changes require an accepted decision record. Source: all six PDFs.
+
+## Owner-supplied additions (2026-12-02)
+
+Akash confirmed identity, designated sender and requested apply links, role-specific contacts, relative lead priority, compensation guidance and a later freelance B2C/B2B track. These are recorded in `01`, `03`, `25` and `26`; they extend the original six-PDF scope without changing its hard safety rules. The ₹12,150.00 balance is an observed screenshot value, not verified credit expiry or spending authorization.

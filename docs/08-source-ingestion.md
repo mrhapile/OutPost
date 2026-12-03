@@ -6,7 +6,7 @@ Phase 1 sources proposed by the PDFs: public Greenhouse, Lever and Ashby boards,
 
 For each source store name, homepage/API endpoint, public-access evidence, allowed paths, rate policy, adapter version, cadence, last success, last count, failure reason and enabled flag. Default proposal: poll every 6–12 hours with conditional requests/backoff and retain a seven-day active discovery window. Do not access authenticated/private pages or solve CAPTCHAs. A zero result is recorded; alert after three days, not immediately assumed broken.
 
-Normalize post to `source_id`, source URL, canonical URL, external ID if any, title, company name/domain, location/remote, description text, posted/observed times, contract type, requirements and `status_certainty=confirmed_vacancy|inferred_signal`. Preserve original evidence URL and fetched timestamp. Strip scripts/markup, cap field length, reject dangerous URL schemes and malformed records. No external text enters a system prompt.
+Normalize post to `source_id`, source URL, canonical URL, **direct role application URL when evidenced** (or labelled careers page/no path), external ID if any, title, company name/domain, location/remote, description text, stated stipend amount/currency/period or `not disclosed`, posted/observed times, contract type, requirements and `status_certainty=confirmed_vacancy|inferred_signal`. Validate that the apply URL resolves to the same role and does not redirect to an unrelated job; recheck before an owner clicks. Preserve original evidence URL and fetched timestamp. Strip scripts/markup, cap field length, reject dangerous URL schemes and malformed records. No external text enters a system prompt.
 
 ## Identity and freshness
 

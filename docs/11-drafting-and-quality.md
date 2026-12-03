@@ -5,8 +5,8 @@ Phase 1 creates drafts only. Templates T1–T3 and T7 are in `21-outreach-conten
 ## Requirements
 
 - Subject maximum eight words; body maximum 120 words including signature, counted by deterministic whitespace/token policy. LinkedIn note maximum 300 characters and manual paste only.
-- At least two distinct, substantive company facts with source URLs and at least one verified profile fact. Every claim and number maps to stable fact/evidence IDs; the source PDF's illustrative project names and figures cannot be used.
+- At least two distinct, substantive company facts with source URLs **stored internally** and at least one verified profile fact. Every claim and number maps to stable fact/evidence IDs; the source PDF's illustrative project names and figures cannot be used.
 - Honest first-year positioning; short, specific ask; no flattery, generic opening, mass template or first-email attachment unless asked.
-- An email address must pass contact provenance policy. Drafting for a missing address may produce a review-only note, never send-ready status.
+- Evidence supports internal accuracy checking. It need not be attached or cited in the email; a relevant public project link is optional. An email address must pass contact provenance policy. Drafting for a missing address may produce a review-only note, never send-ready status.
 
 The deterministic checker validates lengths, required IDs, allowed numbers, exact URLs, contact state, unresolved placeholders and content hash. A semantic checker assesses specificity and unsupported inference but cannot overrule deterministic failure. At most two revisions are attempted; then flag `needs_human`. Owner edits invalidate prior QA and approval; re-run checks on the edited version. Store rejection reason and test fixture for escaped error. A `qa_passed` flag alone is insufficient if referenced facts became stale. Source: Templates pp.1–3; Feature Book #7–8; Goals §§3–4.

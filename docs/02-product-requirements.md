@@ -4,9 +4,9 @@ Status: working specification. Governing PDF: Goals and Rules Sheet, especially 
 
 ## Purpose and users
 
-OutPost finds real, realistic opportunities for a first-year B.Tech CSE (AI) student, researches companies and named contacts, prepares truthful personal outreach, then lets the owner decide whether to send. Primary user: student owner. External actors: job-feed publishers, target contacts, Gmail/Calendar, AI providers. The PDF's name “Akash Anand” is unconfirmed as the actual project owner.
+OutPost is for Akash Anand, who confirmed ownership on 2026-12-02. It finds real internships matching his verified roles and constraints, shows a direct application link when one exists, researches role-relevant named contacts for optional cold outreach, and prepares truthful drafts for his approval. The PDF describes a first-year B.Tech CSE (AI) student, but Akash’s degree/year and skills still need his own confirmation. External actors are public job sources, target contacts, Gmail/Calendar and AI providers.
 
-Success is a small, relevant queue that the owner can inspect in minutes, with zero invented facts, duplicates, unapproved sends, and cash charges. The source PDFs propose 10 real jobs/day and 5–10 personal emails/week; these are targets, not promises or confirmed user preferences.
+Success is a small, relevant queue with clear apply and outreach actions, relative fit/priority explanations, sourced or undisclosed compensation, and visible application/outreach metrics, with zero invented facts, duplicates, unapproved sends, and cash charges. The source PDFs propose 10 real jobs/day and 5–10 personal emails/week; these are targets, not promises or confirmed user preferences.
 
 ## Canonical hard requirements
 
@@ -27,10 +27,11 @@ R01–R09 reflect the PDFs. Details in P01–P07 are proposed implementations un
 ## Scope and phases
 
 - **Phase 0:** validate facts/preferences, provider credit and free-tier assumptions, sample quality, sources and secrets; no automated outreach.
-- **Phase 1:** feed collection, normalization/deduplication, fit triage, research/contacts, checked drafts, approval queue, ledger/audit/blocklist. Review only; no send permission required.
+- **Phase 1:** feed collection, normalization/deduplication, verified application paths, fit/priority tiers and compensation evidence, research/role-relevant contacts, checked drafts, approval queue, ledger/audit/blocklist. Review only; no send permission required.
 - **Phase 2:** Gmail draft/approved send, reply handling, at most two approved follow-ups, pipeline, job-alert ingestion, calendar suggestions.
 - **Phase 3:** inferred startup signals clearly distinct from vacancies; resume tailoring, interview coaching and skill-gap advice.
 - **Phase 4:** operations and quality polish; optional features must preserve R01–R09.
+- **Future Phase 5, separate scope:** evidence-based B2C/B2B freelance problem and client discovery only after the internship system is usable and Akash supplies a real service portfolio and target segments.
 
 ## Outside scope
 
@@ -38,4 +39,4 @@ Auto-application forms, auto-sending without approval, private-site scraping, so
 
 ## Product acceptance
 
-Phase 1 shows a source-linked, explainable opportunity and checked draft, allows review without sending, and records spend. Phase 2 proves exact approval binding, zero duplicate sends, opt-out protection and reply cancellation under retries and concurrent jobs. See `19-test-and-acceptance-plan.md` for executable cases. Source: Goals §§1,3,5–6; MVP §§2–6; Feature Book pp.1–4.
+Phase 1 shows a source-linked, explainable opportunity with an honestly labelled application path, stipend status and relevant contact availability; it allows review without sending and records spend. Phase 2 proves exact approval binding, zero duplicate sends, opt-out protection and reply cancellation under retries and concurrent jobs. See `19-test-and-acceptance-plan.md` for executable cases. Source: Goals §§1,3,5–6; MVP §§2–6; Feature Book pp.1–4.

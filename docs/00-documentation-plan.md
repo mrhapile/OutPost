@@ -45,7 +45,7 @@ The PDFs need not be copied into Git. The traceability map will identify titles 
 
 ## Open decisions discovered in the PDFs
 
-Tracked individually in `01-decision-log.md` as O01–O10 and P01–P07. The list below is a quick review index.
+Tracked individually in `01-decision-log.md` as O01–O12 and P01–P07. The list below is a quick review index.
 
 - Confirm the intended owner. PDFs name Akash Anand. Confirm actual sender, profile facts, targets, hours, dates, stipend, weekly cap and blocklist.
 - A `role + contact + date` key cannot enforce a 30-day no-duplicate window. Define identity and database constraint.
@@ -68,4 +68,8 @@ Tracked individually in `01-decision-log.md` as O01–O10 and P01–P07. The lis
 - The traceability matrix covers all six PDFs, including deliberate omissions and conflicts.
 - The owner reviews the resulting scope and critical decisions.
 
-Current gate status: all 23 files exist and cross references have been checked. The gate is **not yet passed**: owner identity/preferences, provider validation, and critical outreach decisions remain open. This gate confirms documentation readiness, not working software.
+Current gate status: all 23 files exist and cross references have been checked. The gate is **not yet passed**: owner preferences/profile claims, provider validation, and critical outreach decisions remain open. This gate confirms documentation readiness, not working software.
+
+## 2026-12-02 owner additions
+
+The original 23-file PDF conversion is complete as a draft. `24-phase-by-phase-build-plan.md` details the work packages. `25-lead-ranking-and-compensation.md` and `26-freelance-expansion.md` capture the owner’s new internship lead requirements and future client-discovery scope. These additions do not imply implementation or a verified acceptance probability.

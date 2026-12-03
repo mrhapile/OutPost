@@ -25,3 +25,7 @@ All entries are **planned, not implemented**. Phase mapping follows Feature Book
 | 19 | Weekly review / P3 | Logged events → rates, quality, cost report | Defined denominators in `22-metrics-and-review.md`. |
 
 Phase 4 is an operational polish phase in MVP Scope, not an extra feature in the 19-item book. Sources: Feature Book §§Find–Grow; MVP §§3,6.
+
+## Owner-requested lead enhancements (2026-12-02)
+
+These extend the original 19-feature map without renumbering its PDF features. Phase 1 must expose a verified application path, role-linked outreach contact where available, a relative fit/priority tier with evidence and uncertainty, and listed stipend or `not disclosed`; see `25-lead-ranking-and-compensation.md`. Phase 2 tracks manually recorded applications alongside approved outreach. A separate future Phase 5 may explore B2C/B2B freelance problem-led prospecting under `26-freelance-expansion.md`. Neither promise is implemented.

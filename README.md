@@ -3,4 +3,4 @@ OutPost is a personal AI outreach team that finds openings, researches companies
 
 ## Documentation
 
-The [documentation index](docs/README.md) links the 23 drafted specifications and the decision log. This repository currently contains documentation, not a working application. Critical owner and provider decisions remain open before implementation.
+The [documentation index](docs/README.md) links the original 23 PDF-derived specifications, detailed phase plan, and owner-requested lead and freelance additions. This repository currently contains documentation, not a working application. Critical owner and provider decisions remain open before implementation.

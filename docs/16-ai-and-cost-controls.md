@@ -11,3 +11,7 @@ A provider route has enabled flag, current verified quota/rate/currency, model I
 ## Spend accounting
 
 Record reservation before call, reconcile actual usage afterward, keep currency and conversion source, alert at 50/80/95/100% and hard stop before exceeding the owner-approved cap. The PDF test ceiling is ₹50 and total proposed credit ₹12,150; neither is an authorization for a cash charge. No payment card, paid API fallback or automatic upgrade. Alert estimates are not accounting truth; use dashboard statements to reconcile. A circuit breaker pauses a provider after >30% failures in 10 calls for 15 minutes (source proposal). Benchmark cost per opportunity target ≤₹0.30 is a goal, not guaranteed. Source: System Design §§7,9,11–12; Goals §6; MVP §§3,7; Playbook §§5–6.
+
+## Owner balance observation (2026-12-02)
+
+Akash’s screenshot shows ₹12,150.00 in the JarvisLabs dashboard top bar. The screenshot does not show whether it is purchased balance or a grant, an expiry date, or model availability. Token Factory’s [official product page](https://jarvislabs.ai/products/token-factory) says usage draws from the shared wallet per token; its [account guidance](https://docs.jarvislabs.ai/token-factory/coding-agents) points to Settings → Recharge for balance and Settings → API keys for credentials. Before spending, check the account’s recharge/transaction/grant details or ask JarvisLabs support to confirm any expiration for this balance. A university-program statement about non-expiring credits cannot be assumed to apply to this account.

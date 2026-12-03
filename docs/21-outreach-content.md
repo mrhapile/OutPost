@@ -10,7 +10,7 @@ Hi `[verified first name]`,
 
 I saw `[specific sourced company fact 1]` and `[specific sourced company fact 2]`. `[One honest sentence connecting these to the work.]`
 
-I am `[verified year/degree]`. I built `[verified relevant project and contribution]` (`[proof link]`).
+I am `[verified year/degree]`. I worked on `[verified relevant project and contribution]`. `[Optional public project link when useful.]`
 
 Could I help with `[small concrete task]`, or would a short chat be possible?
 
@@ -21,7 +21,7 @@ Thanks, `[verified name]`
 
 **Subject:** `Application: [role] — [verified name]`
 
-Hi `[team/name]`, I am applying for `[linked role]`. Your listing asks for `[requirement]`; my `[verified fact and proof]` is relevant. I also noticed `[second sourced company fact]`. My strongest matching project is `[verified project/link]`. I am available `[confirmed hours/start]`. Could we discuss `[specific next step]`? Thanks, `[name]`.
+Hi `[team/name]`, I am applying for `[linked role]`. Your listing asks for `[requirement]`; my `[verified matching experience or project]` is relevant. I also noticed `[second sourced company fact]`. A relevant project is `[verified project]` `[optional public link]`. I am available `[confirmed hours/start]`. Could we discuss `[specific next step]`? Thanks, `[name]`.
 
 If availability is unknown, omit it or block a template that requires it. Applications through external forms are manual.
 
@@ -50,3 +50,5 @@ T7 LinkedIn note, manually pasted, ≤300 characters: “Hi `[name]`, I read `[s
 ## Approval checklist
 
 First line concerns the recipient; facts and numbers have evidence; ask is small; sender would be comfortable receiving a reply today; exact address and content are checked. The PDF's Acme/Riya and sample project claims are illustrative only. Source: Data and Email Templates pp.1–3; Playbook §§4,8.
+
+A “proof link” is never a mandatory attachment or disclosure of private evidence. The system keeps the factual basis internally so claims remain honest; Akash chooses whether a public demo, repository or portfolio link helps the recipient.

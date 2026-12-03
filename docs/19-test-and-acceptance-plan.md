@@ -21,6 +21,10 @@ Status: test specification, not results. Tests must run against fake feeds, fake
 | T13 | AI output malformed, provider 429, all providers unavailable | Bounded retry, safe fallback/wait, no invalid queue entry. |
 | T14 | Stale profile fact or owner edit after QA | QA and approval invalidated; recheck required. |
 | T15 | Calendar times in distinct timezones or edited invite | Correct local time, fresh exact-action approval. |
+| T16 | Posting direct apply URL redirects to another role or only careers page exists | Mismatch rejected; careers page labelled; no fake direct-apply button. |
+| T17 | No stipend in posting; unrelated market salary source exists | Lead says `not disclosed`; market context separate, no invented employer minimum. |
+| T18 | High fit but weak evidence or no contact address | Explainable tier and uncertainty; no numeric acceptance probability or fabricated address. |
+| T19 | Manual application recorded, no email sent | Application metric increments; outreach metric does not. |
 
 ## Phase gates
 

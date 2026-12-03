@@ -1,6 +1,6 @@
 # OutPost documentation
 
-Start with [the documentation plan](00-documentation-plan.md). It lists the 23 drafted Markdown specifications, their source material, writing order, and the completion gate. The drafts still contain open decisions; no product code has been started.
+Start with [the documentation plan](00-documentation-plan.md). It lists the original 23 drafted Markdown specifications, their source material, writing order, and the completion gate. The drafts still contain open decisions; no product code has been started.
 
 The root [AGENTS.md](../AGENTS.md) contains project instructions and session handoff guidance.
 
@@ -19,4 +19,12 @@ Their examples and cost estimates are proposals, not verified user facts or curr
 
 Start with [the decision log](01-decision-log.md), [product requirements](02-product-requirements.md), and [release plan](05-release-plan.md). Read the relevant workflow and contract before implementing a feature. The [source traceability map](23-source-traceability.md) locates the rules across the six PDFs.
 
-The documentation gate remains open until the owner confirms critical profile, sender, outreach and cost decisions. See O01–O10 in the decision log.
+The documentation gate remains open until the owner confirms critical profile, outreach and cost decisions. Sender address is designated, but OAuth is not connected; see O02–O12 in the decision log.
+
+## Phase-by-phase implementation
+
+The [detailed build plan](24-phase-by-phase-build-plan.md) breaks Phases 0–4 into ordered work packages, dependencies and exit tests. It is a plan, not implementation status.
+
+## Owner-requested additions
+
+[Internship lead ranking and compensation](25-lead-ranking-and-compensation.md) specifies apply links, role-relevant contacts, explainable priority and honest stipend information. [Future freelance discovery](26-freelance-expansion.md) records the later B2C/B2B problem-led track.
