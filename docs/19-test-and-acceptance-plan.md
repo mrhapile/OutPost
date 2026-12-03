@@ -25,6 +25,11 @@ Status: test specification, not results. Tests must run against fake feeds, fake
 | T17 | No stipend in posting; unrelated market salary source exists | Lead says `not disclosed`; market context separate, no invented employer minimum. |
 | T18 | High fit but weak evidence or no contact address | Explainable tier and uncertainty; no numeric acceptance probability or fabricated address. |
 | T19 | Manual application recorded, no email sent | Application metric increments; outreach metric does not. |
+| T20 | Worker output asks to send, approve, raise budget, skip a stage, or change suppression | Output is rejected or treated as data; worker has no such capability and no external action occurs (A01/R01/R07/R08). |
+| T21 | Pipeline attempts a stage before its declared dependency has a committed result | Orchestrator blocks the stage; no model call or state advancement occurs (A01). |
+| T22 | Company and contact research run concurrently, one succeeds and one fails | Successful output remains checkpointed; failed stage is explicit; drafting follows the contract and never consumes missing evidence (A01). |
+| T23 | Completed stage is retried after a later stage failure | Reuse the committed versioned output; do not overwrite it or repeat completed external side effects; retry status and usage remain auditable (A01). |
+| T24 | Research or draft output contains a source claim without a valid evidence ID/span | Schema/provenance validation rejects it; no dependent draft is marked ready (A01/R02). |
 
 ## Phase gates
 

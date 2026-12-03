@@ -24,6 +24,8 @@ Success is a small, relevant queue with clear apply and outreach actions, relati
 
 R01–R09 reflect the PDFs. Details in P01–P07 are proposed implementations until accepted. If a contract conflicts with this document, fix the contract or record an explicit decision; do not silently weaken a hard rule.
 
+The owner-approved pipeline architecture is recorded as A01 in `01-decision-log.md` and specified canonically in `15-api-and-job-contracts.md`: a deterministic persisted orchestrator invokes bounded workers; workers cannot plan the workflow, set policy, approve, or send. This architecture constraint implements R01/R02/R07/R08; it does not change the hard requirements.
+
 ## Scope and phases
 
 - **Phase 0:** validate facts/preferences, provider credit and free-tier assumptions, sample quality, sources and secrets; no automated outreach.

@@ -1,6 +1,6 @@
 # Data model
 
-Status: logical contract, not a deployed schema. Use UUID primary keys, UTC timestamps, schema migrations, foreign keys and restrictive row-level policies. Owner-specific data is isolated by `owner_id`. Exact SQL types/indexes are decided during implementation without weakening these constraints. The PDF lists eight tables; safe sending needs additional first-class records or equivalent constraints.
+Status: logical contract, not a deployed schema. Use UUID primary keys, UTC timestamps, schema migrations, foreign keys and restrictive row-level policies. Owner-specific data is isolated by `owner_id`. Exact SQL types/indexes are decided during implementation without weakening these constraints. The deterministic orchestrator and bounded worker architecture is canonical in `15-api-and-job-contracts.md`. Durable run/stage state is required so the system can resume without relying on model memory.
 
 | Entity | Required fields / relationship | Integrity |
 | --- | --- | --- |
@@ -16,9 +16,11 @@ Status: logical contract, not a deployed schema. Use UUID primary keys, UTC time
 | `delivery_attempts` (additional) | approval, unique action key, state, Gmail marker/IDs, attempted/reconciled time | Uniqueness and outbox recovery; `unknown` not retryable blind. |
 | `source_registry` (additional or config) | source policy, endpoint, terms check, cadence, health | Disable prohibited or failing sources. |
 | `suppression_events` (additional or contact history) | scope, reason, evidence, effective time | Contact and company blocks survive draft deletion. |
+| `pipeline_runs` (additional) | owner, run ID, graph/contract version, profile/preference snapshot references, status, start/end, lease, summary | Unique run ID; lease prevents overlapping runs; terminal/partial status is explicit. |
+| `stage_executions` (additional) | run, stage key/version, input digest, status, attempt count, output reference, failure code, provider/model metadata, start/end | Idempotency key includes run, stage, contract version and input digest; dependencies must be complete; immutable completed output cannot be overwritten. |
 
 A contact may have multiple addresses with separate provenance; normalize identity without erasing source evidence. `cited_fact_ids` on a draft must reference immutable fact versions plus source snapshots. The PDF's `canonical_url`, `status_certainty`, triage and company 30-day cache map directly into opportunity/company records. Draft statuses `pending_review`, `approved`, `rejected`, `sent` require the richer state in `07-state-machines.md`. Never delete suppression, approvals or delivery attempts merely because a seven-day feed window ends.
 
-Retention and data export/deletion durations are O09, not specified in PDFs. Define migration up/down and backup restore tests before production data. Source: MVP §4; Templates p.1; System Design §§3,5–6,10.
+Stage input/output bodies should be minimized and access controlled; routine logs retain digests and status, not prompt dumps. Usage remains in `usage_ledger`, while stage records reference ledger call IDs. Retention and data export/deletion durations are O09, not specified in PDFs. Define migration up/down and backup restore tests before production data. Source: MVP §4; Templates p.1; System Design §§3,5–6,10.
 
 `application_events` (or a typed audit projection) stores owner-recorded application time, opportunity and exact application URL separately from email sends. The future freelance track needs its own prospect/problem schema and cannot reuse a job posting as evidence of a buying need without review.

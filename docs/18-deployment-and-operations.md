@@ -1,10 +1,10 @@
 # Deployment and runbooks
 
-Proposed topology from System Design: GitHub Actions scheduled Python runner, Supabase Postgres in a suitable region, Next.js approval UI on Vercel, Gmail/Calendar OAuth and routed AI providers. The PDF cites free-tier sizes/minutes and Mumbai region; these require current account verification in Phase 0. State is in the database, so a sleeping Mac does not stop scheduled work, but platform outages and paused free projects can.
+Proposed topology from System Design: GitHub Actions scheduled Python runner, Supabase Postgres in a suitable region, Next.js approval UI on Vercel, Gmail/Calendar OAuth and routed AI providers. The runner is the sole deterministic orchestrator; bounded worker calls are not independent services with their own authority. Postgres run/stage rows are the source of truth for checkpointing and leases. The PDF cites free-tier sizes/minutes and Mumbai region; these require current account verification in Phase 0. State is in the database, so a sleeping Mac does not stop scheduled work, but platform outages and paused free projects can. See `15-api-and-job-contracts.md` for the canonical execution graph.
 
 ## Environments and rollout
 
-Separate local/test/production credentials and databases. CI runs schema, unit and fake-provider end-to-end tests; production migration needs backup/rollback instructions and verified row policies. Cron is best-effort; record run ID, start/end, input count, stage counts, source health, cost and errors. Prevent overlapping scheduled runs with a lock/lease and bounded expiry. Send gateway remains feature-flagged off until Phase 2 gates pass. No secrets in repo, CI output or logs. Rotate secrets quarterly as proposed, or immediately on compromise.
+Separate local/test/production credentials and databases. CI runs schema, unit and fake-provider end-to-end tests; production migration needs backup/rollback instructions and verified row policies. Cron is best-effort; record run ID, graph version, stage status/attempts, source health, cost and errors. Prevent overlapping runs with a database lease and bounded expiry. Persist each completed stage before starting dependent stages; independent company/contact research may run concurrently. Send gateway remains feature-flagged off until Phase 2 gates pass. No secrets in repo, CI output or logs. Rotate secrets quarterly as proposed, or immediately on compromise.
 
 ## Incident response
 

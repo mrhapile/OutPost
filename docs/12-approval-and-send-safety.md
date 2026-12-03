@@ -1,6 +1,6 @@
 # Approval and send safety
 
-This is the critical Phase 2 boundary. The owner approves each exact sender account, recipient address, subject, body, action type, draft version and any attachments. Canonical byte serialization and a SHA-256 digest bind those fields; store owner ID, approval time, digest and policy version in an immutable approval event. Editing any bound field creates a new version and requires reapproval. An approval is not consent to send future follow-ups or replies.
+This is the critical Phase 2 boundary. Under architecture decision A01 (`15-api-and-job-contracts.md`), AI workers have no send tool or approval authority; only the application delivery gateway can make the external call. The owner approves each exact sender account, recipient address, subject, body, action type, draft version and any attachments. Canonical byte serialization and a SHA-256 digest bind those fields; store owner ID, approval time, digest and policy version in an immutable approval event. Editing any bound field creates a new version and requires reapproval. An approval is not consent to send future follow-ups or replies.
 
 ## Gateway contract
 

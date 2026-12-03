@@ -1,6 +1,6 @@
 # Release plan
 
-Status: planning targets, not a schedule commitment. Phase exit requires test evidence and owner review of unresolved decisions. Nothing deploys automatically from a documentation change.
+Status: planning targets, not a schedule commitment. Phase exit requires test evidence and owner review of unresolved decisions. The deterministic orchestrator and bounded-worker design is fixed by A01 and specified in `15-api-and-job-contracts.md`. Nothing deploys automatically from a documentation change.
 
 | Phase | Build and dependency | Exit demonstration | Blocking decision |
 | --- | --- | --- | --- |

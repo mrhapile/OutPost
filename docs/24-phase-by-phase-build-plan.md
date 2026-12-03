@@ -1,12 +1,14 @@
 # OutPost phase-by-phase build plan
 
-**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02. Product implementation has not begun. The documentation gate in `00-documentation-plan.md` remains open until critical owner decisions are accepted. The week ranges from the source PDF are rough planning estimates, not deadlines.
+**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02 and owner-approved architecture decision A01 on 2026-12-04. Product implementation has not begun. The documentation gate in `00-documentation-plan.md` remains open until critical owner decisions are accepted. The week ranges from the source PDF are rough planning estimates, not deadlines.
 
 ## How to use this plan
 
 Complete each phase in order. Within a phase, finish a work package's acceptance evidence before its dependent package. Maintain a small task board with package ID, owner, status (`blocked`, `ready`, `in progress`, `verified`), decision IDs, pull request and test evidence. Do not mark a phase done because a screen exists; the end-to-end behavior and safety cases must pass. Record architectural deviations in `01-decision-log.md` and update the canonical requirement, contract and test together.
 
-**Cross-phase safety:** R01–R09 in `02-product-requirements.md` always apply. No unapproved external action; no invented facts; any reply stops automated follow-ups; at most two follow-ups; rolling 30-day duplicate prevention; public access only; zero cash spend; external text is data; no committed secrets. Sending remains disabled through Phase 1. Feature flags must default off for all external actions until their gates pass.
+For item-by-item execution tracking, use `27-build-checklist.md`. Keep this document as the phase/package authority; the checklist expands its work into reviewable tasks and evidence.
+
+**Cross-phase architecture and safety:** A01 and the canonical pipeline contract in `15-api-and-job-contracts.md` always apply: one deterministic persisted orchestrator, bounded typed workers, no open-ended agent planning or agent-to-agent delegation, code-owned state/policy/budget/delivery, and parallel company/contact research only after company identity is fixed. R01–R09 in `02-product-requirements.md` always apply. No unapproved external action; no invented facts; any reply stops automated follow-ups; at most two follow-ups; rolling 30-day duplicate prevention; public access only; zero cash spend; external text is data; no committed secrets. Sending remains disabled through Phase 1. Feature flags must default off for all external actions until their gates pass.
 
 | Phase | Outcome | Main dependencies | External effects |
 | --- | --- | --- | --- |
@@ -39,8 +41,8 @@ Build a vertical slice in test first: one public post → normalized opportunity
 
 | Package | Work | Done when |
 | --- | --- | --- |
-| P1.1 Database | Migrate profile facts, companies, opportunities, contacts, drafts, usage ledger, audit, source registry and suppression history. Add approval/delivery records as decided P04 so Phase 2 will not require a dangerous retrofit. Enable per-owner row policies and unique source keys. | Migration up/down tested on disposable data; cross-owner reads/writes denied (T12); provenance and immutable fact versions persist. |
-| P1.2 Runner shell | Implement run IDs, checkpoints, step statuses, lease to prevent overlapping runs, bounded retries and structured logs. Separate code-only stages from AI stages. | A crash resumes without replaying a completed stage; one bad source does not abort others; no secret in logs. |
+| P1.1 Database | Migrate profile facts, companies, opportunities, contacts, drafts, usage ledger, audit, source registry, suppression history, `pipeline_runs` and `stage_executions`. Add approval/delivery records as decided P04 so Phase 2 will not require a dangerous retrofit. Enable per-owner row policies and unique source keys. | Migration up/down tested on disposable data; cross-owner reads/writes denied (T12); provenance, immutable fact versions and run/stage checkpoints persist. |
+| P1.2 Deterministic orchestrator | Implement the fixed, versioned graph from `15-api-and-job-contracts.md`; validate dependencies in code, issue run IDs, checkpoint each stage, lease against overlap, bound retries and log structured status. Workers return proposals only and cannot choose stages or mutate state. | A crash resumes from committed stage output; an unmet dependency blocks downstream calls; independent company/contact research can finish separately; no secret or raw prompt dump in logs. |
 | P1.3 Budget router | Implement preflight reservation, token/output/thinking caps, actual usage reconciliation, alerts and only currently verified free fallbacks. | At cap no AI call or paid fallback (T10); invalid output/429/all-provider failures produce safe waiting/review state (T13). |
 
 ### 1B. Find and judge
@@ -54,8 +56,8 @@ Build a vertical slice in test first: one public post → normalized opportunity
 
 | Package | Work | Done when |
 | --- | --- | --- |
-| P1.6 Dossier/contact research | Fetch allowed public pages, store exact source URL/date, cache by company for ≤30 days, return zero contacts when none is supported; distinguish public email from guess. | Two roles at one company reuse current dossier; missing/stale evidence and guesses cannot become send-ready (T04). |
-| P1.7 Draft/checker | Populate T1–T3 from immutable fact versions and ≥2 company facts; deterministic limits, numbers and provenance checks, semantic specificity check, at most two rewrites. | T03/T04/T14 reject fabricated, unlisted, stale or placeholder claims; only QA-passed drafts reach `pending_review`. |
+| P1.6 Dossier/contact research | Once company identity is normalized, run code-led public company research and contact research as independent bounded stages; store evidence snapshots and exact URL/date, cache by company for ≤30 days, allow zero contacts and distinguish public email from guess. | Two roles at one company reuse current dossier; results checkpoint independently; missing/stale evidence and guesses cannot become send-ready (T04, T22, T24). |
+| P1.7 Draft/checker | Draft worker receives only immutable fact versions, current source-linked company facts, and contact result; populate T1–T3 and return cited IDs. Code performs deterministic checks; optional semantic critic flags issues but cannot promote failed output. At most two revisions. | T03/T04/T14/T20/T24 reject fabricated, unlisted, stale, privileged or placeholder claims; only code-validated drafts reach `pending_review`. |
 | P1.8 Review UI | Owner-only lead card separates Apply and optional Outreach; show verified link/path type, role-relevant contact, stated stipend or `not disclosed`, fit tier/reasons, evidence, draft review, meter and blocklist. | Keyboard/mobile review works; no fake salary/probability, stale edits recheck, no Gmail send credential (T16–T18). |
 | P1.9 Scheduled pilot | Turn on 6–12-hour polling after Phase 0 and local E2E pass; collect sampled human usability judgments and source-health/cost observations. | Observe about 10 real sourced jobs/day under the selected source conditions and ≥80% usable drafts in a defined sample; record denominators and failures. If supply is lower, report source coverage rather than fabricate opportunities. |
 
@@ -133,7 +135,7 @@ Stop the affected path immediately on an unapproved/duplicate send, unresolved G
 
 - Collect remaining owner answers and factual basis for O02–O09 and O11; record decisions in `01-decision-log.md` and facts in `03-profile-facts-and-preferences.md`.
 - Verify current provider and source claims in a dated Phase 0 matrix before spending credits or configuring scheduling.
-- Finalize the benchmark fixture and approve the documentation gate. Then begin P0.4/P0.6 and Phase 1 implementation in the order above.
+- Finalize the benchmark fixture and approve the documentation gate. Then begin P0.4/P0.6 and Phase 1 implementation in the order above, using A01 and T20–T24 as architecture acceptance criteria.
 
 ## Future Phase 5 — freelance client discovery (separate roadmap)
 

@@ -1,6 +1,6 @@
 # Owner interface specification
 
-Phase 1: authenticated approval page. Phase 2: pipeline and mail actions. Every view is scoped to the owner. The UI makes uncertainty and provenance visible, not just a polished draft.
+Phase 1: authenticated approval page. Phase 2: pipeline and mail actions. Every view is scoped to the owner. The UI makes uncertainty and provenance visible, not just a polished draft. Pipeline progress projects persisted run/stage state from `14-data-model.md`; worker status is informational and never implies approval or delivery. See A01 and `15-api-and-job-contracts.md`.
 
 | Screen | Required display/actions | Empty/error/accessibility behavior |
 | --- | --- | --- |

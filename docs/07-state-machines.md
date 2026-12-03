@@ -2,6 +2,15 @@
 
 Use explicit records instead of one overloaded status field. State changes are transactional, recorded once in audit, and idempotent by event ID. The UI may project a combined pipeline stage, but it cannot create hidden state changes.
 
+The deterministic orchestrator and worker dependencies are defined in `15-api-and-job-contracts.md`. Persist the following execution state separately from opportunity/draft lifecycle state:
+
+| Entity | States | Invariant |
+| --- | --- | --- |
+| Pipeline run | `queued → running → completed/partial/failed/cancelled` | One run ID, versioned graph and bounded lease; overlapping scheduled runs are prevented. |
+| Stage execution | `blocked → pending → running → completed/failed/retryable/needs_human/skipped` | Required dependencies must have committed results before execution; completed outputs are immutable and addressable by stage/version/input digest. |
+
+A partial stage failure does not erase successful independent results. Retry only the failed/retryable stage after revalidating its inputs; downstream stages remain blocked until dependencies are satisfied. Unknown external side effects use explicit reconciliation states rather than ordinary retry.
+
 | Entity | States and allowed progression | Exceptional/terminal behavior |
 | --- | --- | --- |
 | Opportunity | `found → normalized → filtered/scored → researched → draftable`; scores 1–2 can be `hidden`, score 3 `stretch` | `blocked`, `stale`, `source_error` hold; inferred signal never silently becomes confirmed vacancy. |

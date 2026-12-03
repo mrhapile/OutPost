@@ -1,6 +1,12 @@
 # Decision log and unresolved questions
 
-Status: working specification, updated 2026-12-02. `Accepted from source` means the PDFs explicitly require it; it does **not** mean the owner has confirmed a personal fact or a live provider capability. `Proposed safe default` must be confirmed before enabling the affected phase. Record future decisions with date, decision maker, reason, alternatives, consequences and changed documents.
+Status: working specification, updated 2026-12-04. `Accepted from source` means the PDFs explicitly require it; it does **not** mean the owner has confirmed a personal fact or a live provider capability. Record accepted owner decisions, proposals, and open questions separately. A decision here does not mean its planned behavior has been implemented.
+
+## Owner-confirmed architecture decision (2026-12-04)
+
+| ID | Decision | Alternatives considered | Reason and consequence | Affected documents |
+| --- | --- | --- | --- | --- |
+| A01 | Use one deterministic, persisted pipeline orchestrator with bounded, typed AI workers for triage, research summarization, drafting, and quality critique. No open-ended agent planning or agent-to-agent delegation. Public source retrieval, filtering, deduplication, policy enforcement, state changes, budgets, approvals, and delivery remain code-owned. Run company research and contact research in parallel only after company identity is normalized; draft and QA remain dependency-gated. AI workers cannot approve or send. | Autonomous supervisor that plans/dispatches agents; free-form agent collaboration; fully sequential workers. | The workflow is auditable and resumable; only independent work is parallelized. The exact approval and no-invented-facts rules remain enforced outside model judgment. This is a design decision, not implementation status. | `15`, `14`, `16`–`19`, `24`; behavior references in `06`, `09`–`12`, `20` |
 
 ## Owner-confirmed updates (2026-12-02)
 

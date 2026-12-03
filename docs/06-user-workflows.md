@@ -4,11 +4,11 @@ Status: specified behavior, subject to the owner decisions in `01-decision-log.m
 
 ## Discovery to review (Phase 1)
 
-1. Scheduled runner polls registered public sources; normalizes URLs, records provenance and filters duplicates/stale/senior roles.
-2. Triage applies verified owner preferences, records score 1–5 and reasons. Scores 4–5 may continue; 3 is visible without an automatic draft; 1–2 are hidden with audit reason.
-3. Research loads a fresh ≤30-day dossier or fetches public company facts; contact finder may return zero people.
-4. Drafter uses evidenced facts, checker rejects unsupported claims and attempts at most two rewrites. Only a passed draft enters `pending_review`.
-5. Queue shows source, score, evidence, recipient/address provenance, factual claims, content and cost. Owner can edit, reject, defer or approve. In Phase 1 approval records intent for review only; there is no mail send path.
+1. The deterministic runner polls registered public sources; code normalizes URLs, records provenance and filters duplicates/stale/senior roles.
+2. The fit triage worker applies verified owner preferences and returns a typed score 1–5 with reasons and cited job spans. Code records the result; scores 4–5 may continue, 3 is visible without an automatic draft, and 1–2 are hidden with audit reason.
+3. After canonical company identity is fixed, company research and contact research run as independent, bounded stages. Each result is checkpointed with evidence references; contact search may validly return zero people. A failed required stage blocks dependent drafting but does not discard another completed result.
+4. The draft worker receives only current, verified facts and evidence references. Code checks claims and policy; an optional QA critic can flag semantic issues but cannot approve or override a code failure. Only a passed draft enters `pending_review`.
+5. Queue shows source, score, evidence, recipient/address provenance, factual claims, content, cost and stage status. Owner can edit, reject, defer or approve. In Phase 1 approval records intent for review only; there is no mail send path.
 
 ## Approval to send (Phase 2)
 

@@ -40,6 +40,10 @@ Source PDFs are identified by title and page/section. This map links their conse
 
 The PDF's illustrative Acme and Riya examples are omitted from operative data. No source hard rule is intentionally excluded; changes require an accepted decision record. Source: all six PDFs.
 
+## Owner-approved architecture decision (2026-12-04)
+
+A01 is an owner decision informed by the reviewed public GitHub examples; it is not a PDF-derived requirement. It keeps the PDFs' hard rules intact while making the implementation contract explicit: deterministic orchestration, bounded typed workers, code-owned policy/state/delivery, and constrained parallel research. Canonical definition: `15-api-and-job-contracts.md`; related schema, state, cost, security and rollout docs: `14`, `16`–`19`, `24`; acceptance cases: T20–T24. No behavior is implemented by this documentation update.
+
 ## Owner-supplied additions (2026-12-02)
 
 Akash confirmed identity, designated sender and requested apply links, role-specific contacts, relative lead priority, compensation guidance and a later freelance B2C/B2B track. These are recorded in `01`, `03`, `25` and `26`; they extend the original six-PDF scope without changing its hard safety rules. The ₹12,150.00 balance is an observed screenshot value, not verified credit expiry or spending authorization.

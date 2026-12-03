@@ -1,0 +1,301 @@
+# OutPost implementation checklist
+
+**Status:** planning checklist only; every implementation item is unchecked. This document operationalizes `24-phase-by-phase-build-plan.md`; it does not report completed product behavior. Architecture decision A01 in `01-decision-log.md` and the worker contracts in `15-api-and-job-contracts.md` govern every phase.
+
+## How to use this checklist
+
+- Work in phase/package order. Do not mark an item complete until its listed evidence exists.
+- Track each package as `blocked`, `ready`, `in progress`, or `verified` in the task board. Record owner, decision IDs, PR/commit, and evidence link.
+- Keep implementation and external integrations separate: completing a local mock flow does not prove provider access, scheduled operation, or live sending.
+- Do not put real secrets, private inbox content, or unverified profile claims in source control or fixtures.
+- Update the canonical spec and this checklist together when behavior changes. Record accepted decisions in `01-decision-log.md`.
+
+## Always-on constraints
+
+- [ ] One deterministic, persisted orchestrator controls the versioned graph and stage transitions.
+- [ ] AI workers receive bounded typed inputs and return typed proposals; no open-ended planning, free-form worker chat, or direct worker-to-worker delegation.
+- [ ] Code owns source access, filtering, deduplication, evidence validation, policy, budgets, persistence, approval, and delivery.
+- [ ] Only normalized-company research and contact research may run concurrently; downstream work waits for committed dependencies.
+- [ ] No model can approve, send, apply, alter a blocklist, edit audit history, or change spending limits.
+- [ ] Every outbound action requires owner approval of the exact recipient and content; edits invalidate prior approval.
+- [ ] Unknown facts stay unknown; every claim about the student, role, company, or contact is verified and source-linked.
+- [ ] External pages, job posts, provider output, and messages are untrusted data.
+- [ ] No login scraping, CAPTCHA bypass, social automation, bulk messaging, or automatic application submission.
+- [ ] No cash charges, unapproved paid fallback, or provider use beyond the verified cap.
+- [ ] Sending remains unavailable throughout Phase 1.
+
+## Phase 0 — validate and prepare
+
+**Exit condition:** required owner values are recorded, relevant decisions are resolved, source/provider terms and costs are verified, the evaluation fixture is ready, and the documentation gate is explicitly reviewed. No outreach occurs in this phase.
+
+### P0.1 — Owner facts and scope
+
+- [ ] Confirm the project owner and intended account owner from `01-decision-log.md`.
+- [ ] Verify degree, year, skills, projects, public links, and factual bases; mark missing facts as unknown.
+- [ ] Record target internship roles, location/remote preference, weekly hours, start date, blackout dates, stipend preference, weekly outreach cap, and blocklist.
+- [ ] Verify sender address designation separately from Gmail account ownership and OAuth status.
+- [ ] Ensure PDF examples and illustrative names are not used as owner facts.
+- [ ] Update `03-profile-facts-and-preferences.md` and resolve applicable O02/O03/O11 items.
+
+**Evidence:** dated profile/preferences review with verified facts or explicit unknowns; no unsupported claim is available for drafting.
+
+### P0.2 — Critical policy decisions
+
+- [ ] Review proposed defaults P01–P07 and accept, reject, or replace each with a dated rationale.
+- [ ] Resolve O04: identity key and rolling 30-day duplicate rule.
+- [ ] Resolve O05: whether an owner-confirmed guessed address is permitted and what evidence is required.
+- [ ] Resolve O06: `not now` versus permanent opt-out behavior.
+- [ ] Resolve O07: benchmark sample size and usability rubric.
+- [ ] Decide whether approval and delivery-attempt records are included in the initial schema (P04).
+- [ ] Confirm Phase 1/2 boundaries and secret storage approach.
+- [ ] Do not revise R01–R09 without an explicit owner decision and updated negative cases.
+
+**Evidence:** decision log contains each decision, alternatives, date, affected documents, and owner; no decision is inferred from a source PDF.
+
+### P0.3 — Source and provider verification
+
+- [ ] Pick one public job source for the first adapter; verify its current API/access path, terms, rate limit, and required attribution.
+- [ ] Verify a direct application link can be obtained and rechecked for the same role.
+- [ ] Verify selected AI provider/model IDs, structured-output support, input/output limits, rates, currency, data handling, quotas, and fallback eligibility.
+- [ ] Verify the account balance type, expiry, and usable credits from the account itself; do not rely on a screenshot amount alone.
+- [ ] Verify Supabase, Vercel, and scheduled-runner quotas and region assumptions in the intended accounts.
+- [ ] Record evidence URLs, date checked, limitations, and recheck date in a provider/source matrix.
+- [ ] Confirm no payment method or automatic paid fallback is enabled.
+- [ ] Keep Gmail send credentials and Calendar event-write permissions disconnected.
+
+**Evidence:** dated provider/source matrix with account-specific evidence and a verified hard cap. Any unverified provider remains disabled.
+
+### P0.4 — Repository and environment
+
+- [ ] Confirm the stack and package layout against `18-deployment-and-operations.md`; record exact runtime versions.
+- [ ] Establish local, CI/test, and production environment separation.
+- [ ] Establish keychain/local-secret and hosted-secret procedures; confirm ignored local secret files cannot enter Git.
+- [ ] Choose dependency lockfile strategy and CI checks.
+- [ ] Define migration naming, up/down/rollback approach, and disposable local/test database setup.
+- [ ] Create the initial project skeleton only after the stack is decided.
+- [ ] Keep the scheduler, Gmail send, calendar-write, and paid-provider features disabled by default.
+
+**Suggested locations, subject to P0.4 confirmation:**
+
+| Path | Responsibility |
+| --- | --- |
+| `apps/web/` | Next.js owner review interface |
+| `runner/` | Python orchestrator, source adapters, and bounded workers |
+| `supabase/migrations/` | Versioned schema and row-level security policies |
+| `contracts/` | Versioned JSON worker and API contracts |
+| `fixtures/` | Synthetic or public, source-attributed evaluation records |
+
+**Evidence:** a clean local setup, locked dependencies, environment instructions, no committed secrets, and a written migration rollback procedure.
+
+### P0.5 — Evaluation fixture and rubric
+
+- [ ] Select 25 representative public opportunities, or choose a larger sample that makes the 98% threshold measurable.
+- [ ] Include seniority exceptions, ambiguous role requirements, location/remote constraints, missing dates, missing compensation, weak contact evidence, and prompt-injection content.
+- [ ] Store source URL, retrieval date, expected result, and a stable fixture ID for every item.
+- [ ] Define the human scoring rubric for triage, research facts, contact validity, and draft usability.
+- [ ] Define typed output schemas and invalid-output handling before provider calls.
+- [ ] Ensure fixture records contain no private data or real credentials.
+
+**Evidence:** immutable, versioned fixture set and rubric; sample size and threshold recorded in O07.
+
+### P0.6 — Bounded provider benchmark
+
+- [ ] Reserve the approved test budget before calling a provider.
+- [ ] Run smoke calls only for verified routes; record model/version, schema validity, tokens, cost, and latency.
+- [ ] Evaluate the fixture against the agreed threshold.
+- [ ] Manually inspect every unsupported fact, contact, number, or source reference.
+- [ ] Verify no paid fallback, cash charge, or spend-cap overrun occurred.
+- [ ] Disable a route and record a blocker if any gate fails; do not silently weaken the rubric.
+
+**Evidence:** reproducible benchmark report and reconciled usage ledger. Phase 0 exit remains blocked until required evidence and owner review are complete.
+
+## Phase 1 — core discovery and review MVP
+
+**Exit condition:** one real public job can move through the pipeline into an owner-only review queue with evidence and a truthful draft. No Gmail send path or credentials exist.
+
+### P1.1 — Database foundation
+
+- [ ] Create the minimum schema for owner/profile facts, sources/evidence snapshots, companies, opportunities, contacts, drafts, audit, usage, `pipeline_runs`, and `stage_executions`.
+- [ ] Include approval/delivery entities if P04 is accepted; do not improvise their semantics in code.
+- [ ] Add foreign keys, unique source identities, input digests, immutable fact/draft versions, and required indexes.
+- [ ] Add owner-scoped row-level security to all owner data.
+- [ ] Add migration rollback notes and disposable data seeding.
+- [ ] Store only necessary evidence text; redact secrets and minimize prompt content in logs.
+
+**Evidence:** schema matches `14-data-model.md`; migrations and access policies are reviewed before the runner uses the database.
+
+### P1.2 — Deterministic orchestrator
+
+- [ ] Implement the fixed, versioned graph from `15-api-and-job-contracts.md` in a manual-run mode.
+- [ ] Validate dependencies in code; reject an out-of-order or unknown stage.
+- [ ] Persist a run ID, graph version, stage key/version, input digest, attempt, status, timestamps, and output reference.
+- [ ] Checkpoint each completed stage and resume from committed output after a later stage fails.
+- [ ] Add a database lease to prevent overlapping runs.
+- [ ] Keep source fetching, filters, policies, budget, state transitions, and delivery in code.
+- [ ] Use fake AI workers first; prove the stage graph without provider credentials.
+- [ ] Ensure stage failures remain isolated and mark dependent work blocked/partial.
+
+**Evidence:** local manual run demonstrates dependency enforcement, independent checkpoint recovery, and no unauthorized worker capabilities.
+
+### P1.3 — Budget and model router
+
+- [ ] Implement preflight reservation and owner cap enforcement before any model call.
+- [ ] Use only verified provider/model routes and structured-output contracts.
+- [ ] Bound input/output tokens, timeout, retries, and any repair retry.
+- [ ] Record estimated and reconciled cost, model, stage, and run in the ledger.
+- [ ] Stop safely at cap or provider failure; never route to an unverified paid fallback.
+- [ ] Leave malformed/uncertain results quarantined or `needs_human`.
+
+**Evidence:** cap/provider-failure scenarios prevent further calls and preserve resumable state.
+
+### P1.4 — One public source adapter
+
+- [ ] Implement one verified public board/feed adapter only.
+- [ ] Capture original URL, canonical URL, external ID, retrieved time, title, company, location, requirements, date, compensation, and direct apply path where available.
+- [ ] Sanitize and length-limit external text; reject unsafe URL schemes and prohibited/private paths.
+- [ ] Normalize identity and deduplicate without merging distinct roles.
+- [ ] Label missing dates/compensation/contact data honestly.
+- [ ] Add source health, bounded pagination, rate handling, and failure recording.
+
+**Evidence:** source fixture produces a provenance-complete normalized record; duplicate and malformed inputs are handled safely.
+
+### P1.5 — Deterministic prefilter and fit triage
+
+- [ ] Apply the seniority/experience hard filter in code before the AI call.
+- [ ] Apply only confirmed location, hours, dates, and stipend preferences.
+- [ ] Call the fit worker with the minimum opportunity and preference snapshot.
+- [ ] Require a typed 1–5 score, reasons, uncertainty, and cited job spans.
+- [ ] Keep score 3 visible without auto-drafting; hide 1–2 with a recorded reason; allow 4–5 to proceed only if required evidence exists.
+- [ ] Display relative fit tiers, never invented acceptance probabilities.
+
+**Evidence:** benchmark results meet the agreed rubric; unknown preferences do not become positive matches.
+
+### P1.6 — Company and contact research
+
+- [ ] Resolve canonical company identity before starting either research stage.
+- [ ] Retrieve public company and contact evidence through code-owned allowlisted sources.
+- [ ] Run company research and contact research concurrently only with immutable normalized-company inputs.
+- [ ] Persist each stage result independently, including valid empty contact results.
+- [ ] Require every company fact and contact role/email to cite evidence snapshot IDs, URLs, and retrieval dates.
+- [ ] Keep guessed email patterns research-only unless O05 explicitly permits an exact owner-confirmed address.
+- [ ] Cache company evidence for at most 30 days and refresh earlier when facts are stale or role-critical.
+
+**Evidence:** two opportunities at one company reuse valid cached facts; empty/failed research does not invent or erase results.
+
+### P1.7 — Draft generation and quality checks
+
+- [ ] Build draft inputs from current verified profile fact versions and source-linked opportunity/company/contact evidence only.
+- [ ] Produce a draft proposal with fact/evidence IDs and unresolved fields; never send from the worker.
+- [ ] Enforce subject/body length, placeholders, allowed numbers, exact URLs, recipient provenance, and content digest in code.
+- [ ] Run the semantic critic only as a bounded quality signal; it cannot override a code failure or approve.
+- [ ] Attempt no more than two revisions; move unresolved output to `needs_human`.
+- [ ] Invalidate QA when referenced facts go stale or the owner edits the draft.
+- [ ] Permit review-only notes where contact information is missing; never mark those send-ready.
+
+**Evidence:** fabricated, stale, unsupported, or malformed draft claims are blocked; only code-validated drafts enter the review queue.
+
+### P1.8 — Owner review UI
+
+- [ ] Require authenticated owner access and verify row-level data scoping.
+- [ ] Show opportunity source, retrieval date, application link/path type, stipend status, fit reasons, evidence, and uncertainty.
+- [ ] Show exact sender, recipient/address provenance, subject, body, cited profile/company facts, QA verdict, and cost before review.
+- [ ] Support edit, reject, defer, and review-only approval intent; edits create a new version and rerun QA.
+- [ ] Show stage/run progress as informational; never imply a worker’s success is owner approval or delivery.
+- [ ] Ensure keyboard, screen-reader, mobile, empty, stale, and error states are usable.
+- [ ] Confirm there is no Gmail send scope, send button, or delivery endpoint enabled in Phase 1.
+
+**Evidence:** owner can review, edit, reject, and trace every claim to evidence without any send capability.
+
+### P1.9 — Manual pilot, then scheduling
+
+- [ ] Run the complete flow manually against the evaluation set.
+- [ ] Fix blockers and repeat affected acceptance cases.
+- [ ] Collect the defined usability sample and report denominators, failure types, source coverage, and costs.
+- [ ] Enable scheduled read-only polling only after Phase 1 exit criteria are met.
+- [ ] Monitor source health and provider caps; pause on repeated failure or stale provider terms.
+
+**Evidence:** an observed pilot report meets the agreed usable-draft threshold and verifies safe recovery. Low source volume is reported, never filled with fabricated leads.
+
+## Phase 2 — approved email and tracking
+
+**Entry gate:** resolve O03–O06 and O09; verify account ownership/scopes; approve exact send, duplicate, suppression, and retention policy; pass fake-Gmail failure/race cases. Sending defaults off.
+
+### P2.1–P2.4 — Approval and delivery gateway
+
+- [ ] Bind owner, sender, recipient, subject, body, draft version, action type, attachments, and policy version to an immutable digest.
+- [ ] Reject missing, stale, reused, altered, cross-owner, or mismatched approvals.
+- [ ] Recheck blocklist, opt-out, reply state, duplicate window, follow-up count, fact freshness, and exact bytes immediately before delivery.
+- [ ] Create a durable delivery attempt and idempotency key before the Gmail call.
+- [ ] On timeout, enter `send_unknown` and reconcile with Gmail before any retry.
+- [ ] Test concurrent requests and crashes before/after the Gmail response.
+- [ ] Request only required OAuth scopes after tests pass; keep send feature flag off by default.
+- [ ] Perform a single controlled send only after owner approval of the exact recipient and content.
+
+**Evidence:** fake-Gmail race/recovery cases pass; a controlled approved action matches the immutable approval; no blind retries or duplicate sends.
+
+### P2.5–P2.7 — Replies and follow-ups
+
+- [ ] Sync only owned outreach threads using the narrowest verified Gmail scope.
+- [ ] Make reply events cancel all pending follow-up eligibility before classification.
+- [ ] Pause follow-ups when reply matching/sync is uncertain or stale.
+- [ ] Draft no more than two follow-ups at the planned intervals; require fresh QA and separate owner approval for each.
+- [ ] Draft response suggestions for review; never send replies automatically.
+- [ ] Enforce permanent opt-out and bounced-address suppression.
+
+**Evidence:** reply, sync-gap, opt-out, bounce, stale approval, and third-follow-up cases block delivery.
+
+### P2.8–P2.10 — Pipeline, job alerts, and calendar
+
+- [ ] Derive pipeline states from auditable events; distinguish manually entered outcomes.
+- [ ] Add only a user-selected Gmail alert label; do not scan the full inbox.
+- [ ] Reuse Phase 1 source normalization and deduplication for alert links.
+- [ ] Request free/busy only when needed and respect timezone.
+- [ ] Require approval for exact calendar participants, time, and invite before event creation.
+- [ ] Keep calendar write permission separate from mail sending.
+
+**Evidence:** auditable state reconciliation; no whole-inbox ingestion; no unapproved invite or calendar mutation.
+
+## Phase 3 — optional career assistance
+
+- [ ] Add public inferred signals while keeping them distinct from confirmed vacancies.
+- [ ] Build resume output only from current verified fact versions, with preview and source manifest.
+- [ ] Build interview preparation only from a confirmed interview and current sourced company dossier.
+- [ ] Build skill-gap advice from recorded job requirements and observed outcomes; label inference.
+- [ ] Build weekly reports with denominators, cohort windows, and `unverified` when evidence is incomplete.
+- [ ] Keep all generated material reviewable and free of unsupported claims.
+
+**Evidence:** each feature has its own fixtures, provenance checks, and owner review; no new external action authority is introduced.
+
+## Phase 4 — operations and polish
+
+- [ ] Exercise overlapping schedules, provider outages, source failures, stale OAuth, missed reply sync, unknown sends, and recovery.
+- [ ] Verify database backup, restore, migration rollback, and owner data export/deletion behavior.
+- [ ] Add run/stage/source/cost/approval/send reconciliation metrics and actionable alerts.
+- [ ] Confirm gateway can be disabled without losing state or audit history.
+- [ ] Review current provider terms, quotas, regions, and costs before renewal or configuration changes.
+- [ ] Improve keyboard/mobile review, filters, evidence navigation, and failure explanations.
+- [ ] Add new sources or AI workers only after updating contracts, budget, provenance rules, fixtures, and decision log.
+
+**Evidence:** runbooks have been followed successfully; operations are observable; owner can pause, recover, and review without developer intervention.
+
+## Phase completion record
+
+| Phase | Status | Evidence link | Open blockers | Owner review date |
+| --- | --- | --- | --- | --- |
+| 0 — Validate and prepare | Not started | — | O02–O09, O11 and documentation gate | — |
+| 1 — Core review MVP | Not started | — | Phase 0 exit | — |
+| 2 — Mail and tracking | Not started | — | O03–O06, O09 and send-safety gate | — |
+| 3 — Career assistance | Not started | — | Phase 2 data quality and feature choices | — |
+| 4 — Operate and polish | Not started | — | Observed production behavior | — |
+
+## First work sequence
+
+1. Review owner facts and close Phase 0 policy decisions; update `01-decision-log.md` and `03-profile-facts-and-preferences.md`.
+2. Verify one source and one AI route with account-specific access, terms, and cost evidence; record results before enabling calls.
+3. Confirm package/runtime choices and secret handling in `18-deployment-and-operations.md`.
+4. Prepare the benchmark fixtures and rubric before model-dependent implementation.
+5. After Phase 0 review, start with P1.1 schema and P1.2 manual deterministic runner; prove those stages with fake inputs before connecting live sources or models.
+6. Add one source adapter and proceed through P1.5–P1.8 to produce the first review-only draft.
+7. Add scheduling only after the manual path meets Phase 1 exit criteria. Keep all Phase 2 integrations disabled.
+
+For package-level scope, dependency notes, and exit demonstrations, see `24-phase-by-phase-build-plan.md`. This checklist is not evidence that any phase or product feature has been implemented.

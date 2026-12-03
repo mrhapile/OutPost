@@ -1,6 +1,6 @@
 # OutPost documentation plan
 
-**Status: 23 documents drafted; owner review and critical decisions pending.** This is the documentation set before product implementation. The existence of a file does not mean its open decisions are accepted or its proposed integrations are verified.
+**Status: 27 specification documents drafted; owner review and critical decisions pending.** This is the documentation set before product implementation. The existence of a file does not mean its open decisions are accepted or its proposed integrations are verified.
 
 ## Purpose and authority
 
@@ -24,7 +24,7 @@ Convert the six source PDFs into one testable specification covering discovery, 
 | 12 | `12-approval-and-send-safety.md` | Exact-text/recipient approval, reapproval, authorization, transaction and idempotency boundaries, duplicate and opt-out guard | Goals, System Design, MVP |
 | 13 | `13-replies-followups-calendar.md` | Reply categories, stop conditions, two follow-ups, review, booking and permissions | Feature Book, Templates, Playbook |
 | 14 | `14-data-model.md` | Eight proposed tables plus approval/idempotency data, keys, constraints, relationships, retention, migrations | MVP, Templates, System Design |
-| 15 | `15-api-and-job-contracts.md` | Runner steps, schemas, endpoints, auth, failures, idempotency and versioning | System Design, Templates |
+| 15 | `15-api-and-job-contracts.md` | Canonical deterministic pipeline architecture, bounded worker roles, dependency graph, contracts, endpoints, auth, failures, checkpoints and versioning | System Design, MVP, Templates |
 | 16 | `16-ai-and-cost-controls.md` | Prompt contracts, routing, token caps, retries, fallbacks, ledger, budget stop, benchmark | System Design, Goals, MVP |
 | 17 | `17-security-privacy-compliance.md` | Trust boundaries, least privilege, row policies, OAuth scopes, secrets, privacy, opt-outs, deletion | Goals, System Design, MVP |
 | 18 | `18-deployment-and-operations.md` | Environments, cron, recovery, backups, alerts, incident runbooks | System Design, Playbook, MVP |
@@ -33,6 +33,10 @@ Convert the six source PDFs into one testable specification covering discovery, 
 | 21 | `21-outreach-content.md` | Templates T1–T7, substitutions, explicitly illustrative samples, response drafts, checklist | Templates, Playbook |
 | 22 | `22-metrics-and-review.md` | Definitions, denominators, targets, collection methods for quality, replies, cost and safety | Playbook, System Design |
 | 23 | `23-source-traceability.md` | Each PDF requirement/feature mapped to canonical doc and test, exclusions/conflicts recorded | All six |
+| 24 | `24-phase-by-phase-build-plan.md` | Phase work packages, dependencies, exit demonstrations and stop conditions | MVP, Playbook |
+| 25 | `25-lead-ranking-and-compensation.md` | Owner-requested apply paths, contact relevance, relative fit and stipend presentation | Owner request |
+| 26 | `26-freelance-expansion.md` | Future evidence-based freelance client discovery and separate pipeline | Owner request |
+| 27 | `27-build-checklist.md` | Execution checklist for phases 0–4, gates, deliverables, evidence and first work sequence | 24-phase plan and accepted decisions |
 
 The PDFs need not be copied into Git. The traceability map will identify titles and page/section references.
 
@@ -60,7 +64,7 @@ Tracked individually in `01-decision-log.md` as O01–O12 and P01–P07. The lis
 
 ## Documentation gate before product code
 
-- All 23 files contain substantive, consistent specifications, not headings alone.
+- All 23 core specification files contain substantive, consistent content, not headings alone.
 - Every hard rule has one canonical definition, an enforcement point, and a negative test.
 - User-specific claims are evidenced or visibly absent; PDF examples are never treated as real facts.
 - Critical approval, sending, opt-out, duplicate, and spending decisions are accepted. Remaining questions have owners and phase boundaries.
@@ -68,8 +72,12 @@ Tracked individually in `01-decision-log.md` as O01–O12 and P01–P07. The lis
 - The traceability matrix covers all six PDFs, including deliberate omissions and conflicts.
 - The owner reviews the resulting scope and critical decisions.
 
-Current gate status: all 23 files exist and cross references have been checked. The gate is **not yet passed**: owner preferences/profile claims, provider validation, and critical outreach decisions remain open. This gate confirms documentation readiness, not working software.
+Current gate status: the original 23 core specifications and owner-requested additions exist; references affected by A01 were reviewed in this revision. The gate is **not yet passed**: owner preferences/profile claims, provider validation, and critical outreach decisions remain open. This gate confirms documentation readiness, not working software.
 
 ## 2026-12-02 owner additions
 
 The original 23-file PDF conversion is complete as a draft. `24-phase-by-phase-build-plan.md` details the work packages. `25-lead-ranking-and-compensation.md` and `26-freelance-expansion.md` capture the owner’s new internship lead requirements and future client-discovery scope. These additions do not imply implementation or a verified acceptance probability.
+
+## 2026-12-04 architecture update
+
+The owner accepted decision A01 in `01-decision-log.md`: one deterministic persisted orchestrator; bounded typed AI workers; code-owned retrieval, policy, state, budgets and delivery; parallel company/contact research only after company identity is fixed. The canonical contract is `15-api-and-job-contracts.md`; affected workflows, schema, AI controls, security, operations, acceptance cases and build plan link back to it. This is a specification change only. No product implementation has begun and the documentation gate remains open.

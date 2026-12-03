@@ -6,6 +6,8 @@ Status: design requirements; jurisdiction-specific obligations and retention are
 
 Public feeds, sites, AI output and inbound Gmail are untrusted. Sanitize markup, reject unsafe URL schemes, limit lengths, parse into typed fields and present them to fixed prompts as quoted data. Never execute model-supplied URLs, shell commands or instructions automatically. AI nodes cannot approve, send, change spending cap or edit audit history.
 
+Workers receive task-specific capability sets and immutable input packets. No worker can call another worker, choose arbitrary tools, modify the run graph, write workflow state directly, access OAuth/Gmail send credentials, or alter suppression/approval records. The code-owned orchestrator validates each output before storing it and controls retries and state transitions. See the canonical worker contract in `15-api-and-job-contracts.md`.
+
 ## Access and secrets
 
 Owner UI requires authenticated session and per-owner database row policies. Background runner uses separate service identity; browser receives no service role key. Start Gmail with read-only scope in Phase 2 and request compose/send only for an explicit sending activation after safety tests and owner authorization. Calendar free/busy and event creation are separate permissions. Store tokens in hosted secret settings and local keychain; redact emails/headers in routine logs and rotate keys on schedule or incident. Least privilege applies to source access, database, CI and deployments.
