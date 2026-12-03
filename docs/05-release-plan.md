@@ -4,9 +4,9 @@ Status: planning targets, not a schedule commitment. Phase exit requires test ev
 
 | Phase | Build and dependency | Exit demonstration | Blocking decision |
 | --- | --- | --- | --- |
-| 0 / Check | Collect profile and preferences; verify provider credit, quotas, keys, source access; 25-job benchmark under ₹50 test cap | Recorded model calls, cost, provenance, valid outputs and zero fabricated facts; 98% of 25 means 25/25 | O01–O03, O07–O09 |
+| 0 / Check | Collect profile and preferences; verify provider credit, quotas, keys, source access; 25-job benchmark under ₹50 test cap | Recorded model calls, cost, provenance, 25/25 schema-valid outputs, zero fabricated facts; score usability separately under O07 | O02–O03, O08–O09 |
 | 1 / Core | Tables, public feeds, verified apply paths, fit/priority tiers, compensation evidence, four AI tasks, dossier/contact research, quality gate, approval UI, audit/ledger | About 10 real sourced jobs/day if supply exists; ≥80% drafts usable in a review sample; accurate apply/contact/stipend states; no send credentials required | Goals and score preferences |
-| 2 / Mail and tracking | Gmail draft and approved gateway, reply detection, follow-ups, pipeline, job-alert reader, calendar suggestion | Exact approval only, no duplicate send under retry, any reply cancels pending follow-ups, opt-out blocks, no money charged | O03–O06, O09 and provider scopes |
+| 2 / Mail and tracking | Gmail draft and approved gateway, reply detection, follow-ups, pipeline, job-alert reader, calendar suggestion | Exact approval only, no duplicate send under retry, any reply cancels pending follow-ups, explicit opt-out blocks, no money charged | O03, O09 and provider scopes; O04–O07 policy accepted |
 | 3 / Growth | Inferred signals, resume PDF, interview prep, skill-gap advisor, weekly report | Signal status explicit; resumes and prep have zero unsupported claims | Data availability and owner choice |
 | 4 / Polish | Briefings, tuned spend, reliability, optional scale | Daily runs and alerts demonstrate stable operation | Current provider terms |
 | 5 / Future freelance track | Separate problem-led B2C/B2B client discovery, scope and consent to be designed later | No inferred private need or auto-contact; source-linked problems | Owner service/portfolio/market decisions |

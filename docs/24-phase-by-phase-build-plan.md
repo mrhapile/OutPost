@@ -25,7 +25,7 @@ For item-by-item execution tracking, use `27-build-checklist.md`. Keep this docu
 | Package | Work, in order | Deliverable and verification |
 | --- | --- | --- |
 | P0.1 Owner and scope | Akash Anand and intended Gmail sender are confirmed. Collect actual degree/year, skills, role types, locations, hours, start/blackout dates, stipend preference, weekly outreach cap and blocklist. Record factual basis for project claims without requiring evidence attachments in emails. | `03-profile-facts-and-preferences.md` has verified facts or explicit absences; O02/O03/O11 resolved for the features being activated. No PDF example copied as a real claim. |
-| P0.2 Critical policy | Decide P01–P07 and O04–O07: guessed-address handling, later “not now” contact, 30-day identity/window, additional approval/delivery records, strict benchmark size, Phase 2 boundaries and secret storage. Specify sender/account before any mail activation. | Accepted entries in `01-decision-log.md` with date, decision maker, reason and affected files; R01–R09 unchanged unless owner explicitly revises them. |
+| P0.2 Critical policy | P01–P07 and O06/O07 are owner-accepted; O04–O07 are resolved. Specify sender/account before any mail activation. | Accepted entries in `01-decision-log.md` with date, decision maker, reason and affected files; R01–R09 unchanged unless owner explicitly revises them. |
 | P0.3 Provider/source audit | Verify current public source access/terms, Gmail/Calendar API availability and scopes, Supabase/Vercel/GitHub Actions free quotas, GitHub Student Pack status, AI model IDs/rates/limits/data terms, currency, credit expiry and balance. Check the exact account dashboard; do not rely on PDF estimates. | A dated source registry and provider matrix with links/evidence, checked quotas and fallback eligibility; O08/O09 narrowed. No payment card or paid route enabled. |
 | P0.4 Repo/environment | Choose package structure and runtime versions, lock dependencies, define local/test/production separation, secret storage and CI. Sketch schema migration and rollback path. | A setup/runbook update in `18`, no secrets in Git; reproducible local/test start. Preparation work does not enable product scheduling. |
 | P0.5 Evaluation fixture | Select 25 representative sourced jobs including senior, student, ambiguous, remote/location, missing fields and injection cases. Define JSON schema and human truth rubric; choose 25/25 or a larger sample with equivalent ≥98%. | Immutable fixture IDs, source dates, expected scores, provenance, review form and cost log. The ₹50 test ceiling is enforced before calls. |
@@ -41,7 +41,7 @@ Build a vertical slice in test first: one public post → normalized opportunity
 
 | Package | Work | Done when |
 | --- | --- | --- |
-| P1.1 Database | Migrate profile facts, companies, opportunities, contacts, drafts, usage ledger, audit, source registry, suppression history, `pipeline_runs` and `stage_executions`. Add approval/delivery records as decided P04 so Phase 2 will not require a dangerous retrofit. Enable per-owner row policies and unique source keys. | Migration up/down tested on disposable data; cross-owner reads/writes denied (T12); provenance, immutable fact versions and run/stage checkpoints persist. |
+| P1.1 Database | Migrate profile facts, companies, opportunities, contacts, drafts, usage ledger, audit, source registry, suppression history, `pipeline_runs` and `stage_executions`. Include the separately immutable approval and delivery-attempt records required by accepted P04. Enable per-owner row policies and unique source keys. | Migration up/down tested on disposable data; cross-owner reads/writes denied (T12); provenance, immutable fact versions and run/stage checkpoints persist. |
 | P1.2 Deterministic orchestrator | Implement the fixed, versioned graph from `15-api-and-job-contracts.md`; validate dependencies in code, issue run IDs, checkpoint each stage, lease against overlap, bound retries and log structured status. Workers return proposals only and cannot choose stages or mutate state. | A crash resumes from committed stage output; an unmet dependency blocks downstream calls; independent company/contact research can finish separately; no secret or raw prompt dump in logs. |
 | P1.3 Budget router | Implement preflight reservation, token/output/thinking caps, actual usage reconciliation, alerts and only currently verified free fallbacks. | At cap no AI call or paid fallback (T10); invalid output/429/all-provider failures produce safe waiting/review state (T13). |
 
@@ -65,7 +65,7 @@ Build a vertical slice in test first: one public post → normalized opportunity
 
 ## Phase 2 — approved email, replies and pipeline
 
-**Prerequisite:** resolve O03–O06 and O09, confirm Gmail account and OAuth scopes, approve exact duplicate/send semantics, and pass fake-Gmail race tests. Enable sending behind a separate off-by-default flag. Source: `06`, `07`, `12`–`15`, `17`–`20`.
+**Prerequisite:** confirm O03 sender account/OAuth scopes, resolve O09, and pass fake-Gmail race tests. O04/O05/O06 duplicate/address/reply semantics are accepted. Enable sending behind a separate off-by-default flag. Source: `06`, `07`, `12`–`15`, `17`–`20`.
 
 ### 2A. Exact approval and delivery gateway
 
@@ -82,7 +82,7 @@ Build a vertical slice in test first: one public post → normalized opportunity
 | --- | --- | --- |
 | P2.5 Thread sync | Read owned thread replies, handle cursors and duplicate webhook/poll events, classify for display. Any reply event cancels all pending follow-up eligibility before classifier output. | T07 passes for early/late/uncertain reply; sync gaps pause follow-ups, not ignore them. |
 | P2.6 Follow-up drafts | Generate T4 around day 5 and T5 around day 12 only with no reply and under count two; obtain distinct QA and owner approval for each. | T08 rejects third/stale message; new profile evidence and opt-outs rechecked at gateway. |
-| P2.7 Response actions | Draft interested/interview/not-now replies and show opt-out suppression; owner approves exact reply. Clarify new-cycle policy for “not now”. | No reply automatically generates a send; explicit opt-out remains suppressed. |
+| P2.7 Response actions | Draft interested/interview/not-now replies and show opt-out suppression; owner approves exact reply. Apply P03/O06: later check-ins after “not now” are new separately reviewed actions; generic “not interested” closes the thread; explicit “do not contact” permanently suppresses the person. | No reply automatically generates a send; explicit opt-out remains permanently suppressed. |
 
 ### 2C. Tracking and optional connected inputs
 

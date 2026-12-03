@@ -9,10 +9,10 @@ Updated 2026-12-04. A checkbox below is marked only when its stated evidence exi
 | Package | Status | Current evidence / blocker | Next action |
 | --- | --- | --- | --- |
 | P0.1 Owner and scope | In progress | User confirmed Akash Anand remains the intended project owner. His role preferences, profile facts, availability, stipend preference, outreach cap, and blocklist still need confirmation; sender account ownership remains unverified. | Collect owner-specific profile/preferences and verify the designated sender account owner separately. |
-| P0.2 Critical policy | Blocked | P01–P07 remain proposals; O04–O07 remain open. | Obtain owner's accept/reject/replace decisions and record them in `01-decision-log.md`. |
+| P0.2 Critical policy | Verified | Owner accepted P01–P07 and resolved O04–O07, including generic-decline scope and the human usability rubric. | Carry these decisions into fixture cases, contracts, and implementation; reopen only by explicit owner change. |
 | P0.3 Source/provider audit | In progress | Public documentation review recorded in `18-deployment-and-operations.md`. Greenhouse offers a public read endpoint, subject to rate limits; this does not select it as the adapter. Public plan details are not account-specific verification. | Confirm source choice, inspect intended service dashboards/accounts, confirm terms and quotas, and record provider/model/cost evidence. |
-| P0.4 Repo/environment | In progress | A02 records owner approval for the local stack. The Next.js 16.5.0 starter and npm lockfile exist under `apps/web/`. User reports Node `26.13.0` is installed. Python `3.14.10` installation failed because uv could not find that managed interpreter; upgrade uv and retry. The Python runner manifest/lockfile and reproducible setup instructions remain pending. Deployment services remain unverified. | Upgrade uv with Homebrew, install Python `3.14.10`, verify it, then initialize and lock the runner and document local start/rollback. |
-| P0.5 Evaluation fixture | Blocked | No source has been selected and O07 does not fix the sample/rubric. | After P0.1/P0.2/P0.3, select sourced roles, define rubric and version immutable fixtures. |
+| P0.4 Repo/environment | In progress | A02 records owner approval for local stack. Next.js/npm and Python/uv lockfiles exist; Python `3.14.10` resolves in the runner. Environment/CI/secrets/migration policies are now documented. User reports Node `26.13.0`, while this execution shell still reports `26.7.0`; no hosted environments, CI, or migration have been configured. | Align Node in the execution environment and verify clean local setup; configure isolated test environment and CI after account quota review; validate migration procedure on disposable data. |
+| P0.5 Evaluation fixture | Blocked | The owner accepted 25 sourced jobs, 25/25 schema-valid outputs, zero invented facts, and the O07 human usability rubric. No source or target profile is selected. | After P0.1/P0.3, select sourced roles and version immutable fixtures with the accepted rubric. |
 | P0.6 Provider benchmark | Blocked | No route, model, account balance/expiry, budget reservation, or benchmark fixture is verified. No provider calls made. | After P0.3/P0.5, confirm the no-cash cap and run bounded tests only on an approved route. |
 
 No external outreach, scheduling, or paid provider call has occurred. The generated Next.js starter is scaffolding only; it does not implement OutPost behavior.
@@ -57,14 +57,14 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 ### P0.2 — Critical policy decisions
 
-- [ ] Review proposed defaults P01–P07 and accept, reject, or replace each with a dated rationale.
-- [ ] Resolve O04: identity key and rolling 30-day duplicate rule.
-- [ ] Resolve O05: whether an owner-confirmed guessed address is permitted and what evidence is required.
-- [ ] Resolve O06: `not now` versus permanent opt-out behavior.
-- [ ] Resolve O07: benchmark sample size and usability rubric.
-- [ ] Decide whether approval and delivery-attempt records are included in the initial schema (P04).
-- [ ] Confirm Phase 1/2 boundaries and secret storage approach.
-- [ ] Do not revise R01–R09 without an explicit owner decision and updated negative cases.
+- [x] Record owner acceptance of P01–P07 in `01-decision-log.md`.
+- [x] Resolve O04: same normalized role and recipient within a rolling 30 days, including across referrals.
+- [x] Resolve O05: exact owner-confirmed guessed address may be reviewed with `owner_confirmed_guess` provenance; it is not public verification and still needs exact-message approval.
+- [x] Resolve O06: generic “not interested” closes the role/contact thread; only explicit “do not contact” permanently suppresses the person.
+- [x] Resolve O07: approve the usability rubric; keep 25/25 valid outputs and zero inventions distinct from later usability/unedited-approval metrics.
+- [x] Include separate approval and delivery-attempt records in the initial schema (P04).
+- [x] Confirm Phase 1/2 boundaries and secret storage approach (P06/P07).
+- Do not revise R01–R09 without an explicit owner decision and updated negative cases.
 
 **Evidence:** decision log contains each decision, alternatives, date, affected documents, and owner; no decision is inferred from a source PDF.
 
@@ -84,10 +84,11 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 ### P0.4 — Repository and environment
 
 - [x] Confirm the stack and package layout against `18-deployment-and-operations.md`; record exact runtime versions.
-- [ ] Establish local, CI/test, and production environment separation.
-- [ ] Establish keychain/local-secret and hosted-secret procedures; confirm ignored local secret files cannot enter Git.
-- [ ] Choose CI checks; npm lockfile strategy is in use for `apps/web/`, and uv is planned for `runner/`.
-- [ ] Define migration naming, up/down/rollback approach, and disposable local/test database setup.
+- [x] Document local, CI/test, and production environment separation; actual environments still need setup.
+- [x] Document keychain/local-secret and hosted-secret procedures; verify secret hygiene during setup.
+- [x] Select npm `package-lock.json` for `apps/web/` and uv `uv.lock` for `runner/`.
+- [x] Specify proposed CI checks and prohibit billable provider calls; hosted runner/quota selection remains pending.
+- [x] Define migration naming, forward-fix/restore recovery, and disposable local/test database approach; execution evidence remains pending.
 - [x] Create the initial project skeleton only after the stack is decided.
 - [x] Keep the scheduler, Gmail send, calendar-write, and paid-provider features disabled by default in the local environment template.
 
@@ -101,7 +102,7 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 | `contracts/` | Versioned JSON worker and API contracts |
 | `fixtures/` | Synthetic or public, source-attributed evaluation records |
 
-**Evidence:** a clean local setup, locked dependencies, environment instructions, no committed secrets, and a written migration rollback procedure.
+**Evidence:** clean local setup with aligned runtimes, locked dependencies, environment instructions, no committed secrets, and migration/recovery procedure exercised on disposable data.
 
 ### P0.5 — Evaluation fixture and rubric
 
@@ -132,7 +133,7 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 ### P1.1 — Database foundation
 
 - [ ] Create the minimum schema for owner/profile facts, sources/evidence snapshots, companies, opportunities, contacts, drafts, audit, usage, `pipeline_runs`, and `stage_executions`.
-- [ ] Include approval/delivery entities if P04 is accepted; do not improvise their semantics in code.
+- [ ] Implement required separate approval/delivery entities per accepted P04; do not improvise their semantics in code.
 - [ ] Add foreign keys, unique source identities, input digests, immutable fact/draft versions, and required indexes.
 - [ ] Add owner-scoped row-level security to all owner data.
 - [ ] Add migration rollback notes and disposable data seeding.
@@ -193,7 +194,7 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 - [ ] Run company research and contact research concurrently only with immutable normalized-company inputs.
 - [ ] Persist each stage result independently, including valid empty contact results.
 - [ ] Require every company fact and contact role/email to cite evidence snapshot IDs, URLs, and retrieval dates.
-- [ ] Keep guessed email patterns research-only unless O05 explicitly permits an exact owner-confirmed address.
+- [ ] Keep guesses distinct from public verification; an exact owner-confirmed address uses `owner_confirmed_guess` provenance per accepted P02/O05.
 - [ ] Cache company evidence for at most 30 days and refresh earlier when facts are stale or role-critical.
 
 **Evidence:** two opportunities at one company reuse valid cached facts; empty/failed research does not invent or erase results.
@@ -234,7 +235,7 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 ## Phase 2 — approved email and tracking
 
-**Entry gate:** resolve O03–O06 and O09; verify account ownership/scopes; approve exact send, duplicate, suppression, and retention policy; pass fake-Gmail failure/race cases. Sending defaults off.
+**Entry gate:** confirm O03 sender-account ownership/scopes and resolve privacy/retention O09; then pass fake-Gmail failure/race cases. Accepted O04–O06 define duplicate/address/reply rules. Sending defaults off.
 
 ### P2.1–P2.4 — Approval and delivery gateway
 
@@ -298,20 +299,21 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 | Phase | Status | Evidence link | Open blockers | Owner review date |
 | --- | --- | --- | --- | --- |
-| 0 — Validate and prepare | Not started | — | O02–O09, O11 and documentation gate | — |
+| 0 — Validate and prepare | In progress | `docs/18-deployment-and-operations.md`, `runner/uv.lock` | Owner preferences O02/O11; source/provider audit O08; fixtures/benchmark; runtime/environment evidence; documentation gate | — |
 | 1 — Core review MVP | Not started | — | Phase 0 exit | — |
-| 2 — Mail and tracking | Not started | — | O03–O06, O09 and send-safety gate | — |
+| 2 — Mail and tracking | Not started | — | O03, O09 and send-safety gate | — |
 | 3 — Career assistance | Not started | — | Phase 2 data quality and feature choices | — |
 | 4 — Operate and polish | Not started | — | Observed production behavior | — |
 
 ## First work sequence
 
-1. Review owner facts and close Phase 0 policy decisions; update `01-decision-log.md` and `03-profile-facts-and-preferences.md`.
-2. Verify one source and one AI route with account-specific access, terms, and cost evidence; record results before enabling calls.
-3. Confirm package/runtime choices and secret handling in `18-deployment-and-operations.md`.
-4. Prepare the benchmark fixtures and rubric before model-dependent implementation.
-5. After Phase 0 review, start with P1.1 schema and P1.2 manual deterministic runner; prove those stages with fake inputs before connecting live sources or models.
-6. Add one source adapter and proceed through P1.5–P1.8 to produce the first review-only draft.
-7. Add scheduling only after the manual path meets Phase 1 exit criteria. Keep all Phase 2 integrations disabled.
+1. Collect Akash's profile and internship preferences; update `03-profile-facts-and-preferences.md`.
+2. Translate the accepted O06 reply rules and O07 usability rubric into fixture cases and a scoring form.
+3. When ready, select a public source and AI route, then verify account-specific access, terms, quotas and costs before any call.
+4. Align the Node runtime; establish isolated environments and CI after account quota review; validate migration/recovery steps on disposable data.
+5. Prepare the benchmark fixtures before any model-dependent implementation.
+6. After all Phase 0 evidence and owner review, start with P1.1 schema and P1.2 manual deterministic runner; prove those stages with fake inputs before connecting live sources or models.
+7. Add one source adapter and proceed through P1.5–P1.8 to produce the first review-only draft.
+8. Add scheduling only after the manual path meets Phase 1 exit criteria. Keep all Phase 2 integrations disabled.
 
 For package-level scope, dependency notes, and exit demonstrations, see `24-phase-by-phase-build-plan.md`. This checklist is not evidence that any phase or product feature has been implemented.

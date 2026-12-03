@@ -21,7 +21,7 @@ Status: specified behavior, subject to the owner decisions in `01-decision-log.m
 
 - Any inbound reply linked to the thread immediately cancels future follow-up eligibility, regardless of classification; uncertain labels require manual review.
 - Interested/interview replies generate a proposed response and optional free/busy suggestions. Owner approves any reply or invite.
-- “Not now” stops this sequence. A future check-in requires a new action and explicit approval under O06. “Do not contact” blocks permanently unless the person explicitly requests otherwise and the owner records it. A bounce invalidates that address; do not retry it or an equivalent guessed pattern.
+- “Not now” stops this sequence. Any later check-in is a new action requiring separate review and approval under accepted P03. A generic “not interested” closes that role/contact thread; only an explicit “do not contact” blocks the person permanently under O06. Never automate another contact from either state. A bounce invalidates that address; do not retry it or an equivalent guessed pattern.
 - If no reply, create a follow-up draft about day 5 and, if still eligible, day 12. Every follow-up rechecks the stop condition and gets its own approval. Stop after two.
 
 ## Failure and manual paths

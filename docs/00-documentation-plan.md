@@ -23,7 +23,7 @@ Convert the six source PDFs into one testable specification covering discovery, 
 | 11 | `11-drafting-and-quality.md` | Variables, length and subject rules, fact checks, quality gate, rewrites, manual review | Templates, Feature Book, Goals |
 | 12 | `12-approval-and-send-safety.md` | Exact-text/recipient approval, reapproval, authorization, transaction and idempotency boundaries, duplicate and opt-out guard | Goals, System Design, MVP |
 | 13 | `13-replies-followups-calendar.md` | Reply categories, stop conditions, two follow-ups, review, booking and permissions | Feature Book, Templates, Playbook |
-| 14 | `14-data-model.md` | Eight proposed tables plus approval/idempotency data, keys, constraints, relationships, retention, migrations | MVP, Templates, System Design |
+| 14 | `14-data-model.md` | Eight source tables plus owner-accepted approval/delivery records, keys, constraints, relationships, retention and migrations | MVP, Templates, System Design |
 | 15 | `15-api-and-job-contracts.md` | Canonical deterministic pipeline architecture, bounded worker roles, dependency graph, contracts, endpoints, auth, failures, checkpoints and versioning | System Design, MVP, Templates |
 | 16 | `16-ai-and-cost-controls.md` | Prompt contracts, routing, token caps, retries, fallbacks, ledger, budget stop, benchmark | System Design, Goals, MVP |
 | 17 | `17-security-privacy-compliance.md` | Trust boundaries, least privilege, row policies, OAuth scopes, secrets, privacy, opt-outs, deletion | Goals, System Design, MVP |

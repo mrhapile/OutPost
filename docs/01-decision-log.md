@@ -35,17 +35,22 @@ Status: working specification, updated 2026-12-04. `Accepted from source` means 
 | D05 | No cash charges. Hard cap AI spending, use only allowed free fallbacks, stop at exhaustion. | Goals §6; System Design §§7–9 | No automatic paid fallback or attached payment card. |
 | D06 | External text is untrusted data; credentials stay outside Git. | Goals §3; System Design §10 | Typed input and least privilege are mandatory. |
 
-## Proposed safe defaults pending owner review
+## Owner-accepted implementation decisions (2026-12-04)
 
-| ID | Proposal | Reason and affected phase |
-| --- | --- | --- |
-| P01 | Disable sending until exact sender, recipient, message, approval identity and Gmail reconciliation contract are verified. | A Gmail timeout can leave an unknown send state; Phase 2. |
-| P02 | Treat guessed addresses as research leads only. Require a publicly evidenced address or explicit owner confirmation of the exact address before sending. | Resolves no-invented-address tension; Phases 1–2. |
-| P03 | Freeze all automated follow-ups on any reply. A later check-in after “not now” is a new, separately reviewed outreach action, never an automatic follow-up. | Resolves template conflict; Phase 2. |
-| P04 | Use a dedicated approval and delivery-attempt record, even if this increases the initial eight-table count. | Supports audit, exact binding and retries; Phase 2. |
-| P05 | Use 25/25 valid structured outputs for the initial 25-job benchmark because 24/25 is 96%; alternatively enlarge sample to 50 and require at least 49. | Makes the PDF's 98% rule mathematically testable; Phase 0. |
-| P06 | Keep Gmail job-alert ingestion, replies, follow-ups and calendar in Phase 2 despite their appearance in the overview diagram. | Follows feature phases; Phase 1 can work without mail permissions. |
-| P07 | Use keychain for local development and platform secret stores for hosted execution; no plaintext key file in the repo. | Reconciles setup advice; Phase 0. |
+The owner accepted P01–P07 and the O06/O07 resolutions on 2026-12-04. These decisions define policy; they do not mean the behavior is implemented.
+
+| ID | Accepted decision | Alternatives not selected | Reason / phase | Affected docs |
+| --- | --- | --- | --- | --- |
+| P01 | Sending stays disabled until exact sender/recipient/content approval and the Gmail reconciliation contract are verified. | Enable sending before exact binding and unknown-send recovery are proven. | A Gmail timeout can leave an unknown send state; Phase 2. | `06`, `12`, `17`, `27` |
+| P02 | A guessed address remains research-only until Akash confirms the exact address. Confirmation records `owner_confirmed_guess` provenance; it is not public verification and never replaces separate exact-message approval. | Treat address patterns as verified; or prohibit an owner-confirmed exact address from ever becoming send-eligible. | Resolves no-invented-address tension; Phases 1–2. | `10`, `11`, `12`, `27` |
+| P03 | Any reply ends automated follow-up eligibility. A later check-in after “not now” is a new, separately reviewed and approved action. Explicit opt-outs are permanent. | Automatically schedule after a reply or “not now”; treat opt-out as an ordinary decline. | Resolves template conflict; Phase 2. O06 further defines role-level generic declines versus permanent person-level opt-outs. | `06`, `07`, `13`, `27` |
+| P04 | Include separate immutable approval and delivery-attempt records in the initial schema. | Keep approval mutable on the draft or defer durable delivery attempts to Phase 2. | Supports exact authorization, audit and safe retry/reconciliation; Phase 1 schema. | `12`, `14`, `19`, `27` |
+| P05 | Use 25 sourced jobs and require 25/25 schema-valid outputs, plus zero invented facts. Human usability scoring is separately defined under O07. | Use a larger 50-job sample with 49/50 valid outputs. | At a sample size of 25, 24/25 is only 96%; Phase 0. | `19`, `27` |
+| P06 | Keep Gmail job-alert ingestion, replies, follow-ups and calendar in Phase 2. | Enable those mail/calendar features during Phase 1. | Phase 1 can work without mail/calendar permissions. | `05`, `06`, `13`, `24`, `27` |
+| P07 | Use macOS Keychain for local secrets and platform secret stores when hosted; do not keep plaintext secrets in Git. | Plaintext repo/local key files or one shared secret store across environments. | Resolves local/hosted secret handling; Phase 0. | `17`, `18`, `27` |
+
+| O06 | A generic “not interested” closes that role/contact thread and never triggers future automation. Only an explicit “do not contact” creates a permanent person-level block. Any later message is a new owner-reviewed action with exact approval. | Permanently suppress every generic decline; or leave a declined thread eligible for automated follow-up. | Keeps role-level declines scoped while honoring clear opt-outs; Phase 2. | `01`, `06`, `07`, `13`, `19`, `27` |
+| O07 | A draft is usable only when every personal/company/job claim is supported, role and contact details are accurate, it contains no placeholders or unsupported numbers, and it is relevant, clear, and has a sensible call to action. Keep the 25/25 schema-valid and zero-invented-facts gates separate from Phase 1's ≥80% usable-draft target and 50%+ unedited-approval metric. | Count schema validity alone as usability; merge the separate quality and approval metrics. | Makes human scoring auditable without weakening factual gates; Phase 0 fixture and Phase 1 evaluation. | `01`, `19`, `24`, `27` |
 
 ## Owner decisions required before activation
 
@@ -54,10 +59,10 @@ Status: working specification, updated 2026-12-04. `Accepted from source` means 
 | O01 | **Resolved:** Akash Anand confirmed owner identity on 2026-12-02. Degree, skills and projects remain unverified separately. | No identity block; profile facts still needed |
 | O02 | Main target confirmed as internships matching Akash’s actual role. Exact role names, geography, weekly hours, start/blackout dates, minimum acceptable stipend and email cap remain unknown. | Fit and drafting |
 | O03 | Exact sender designated: `akashanand.office@gmail.com`. Verified skills/projects/links, account OAuth, outreach cap and blocklist still unknown. | Drafting/sending |
-| O04 | Duplicate identity: same person plus same role/company within rolling 30 days? Specify canonical role/contact and whether referrals share the rule. | Phase 2 |
-| O05 | What does owner confirmation of a guessed email mean, and may it be sent? Default P02 forbids unconfirmed guess. | Phase 2 |
-| O06 | How should “not now” and “not interested” differ for future outreach? Default P03 stops automation; explicit opt-out is permanent. | Phase 2 |
-| O07 | Confirm benchmark sample and quality threshold; 80% usable drafts at Phase 1 and 50%+ unedited approvals are distinct metrics. | Phase 0/1 |
+| O04 | **Resolved 2026-12-04:** block the same normalized role plus same recipient for a rolling 30 days, across source URLs and referrals. Role identity uses stable ATS/requisition ID when available, otherwise canonical application URL, otherwise normalized company domain + title + location; recipient identity uses normalized email. | Phase 2 implementation contract |
+| O05 | **Resolved 2026-12-04:** exact owner confirmation can make a guessed address eligible for review/send with `owner_confirmed_guess` provenance; public-verification status must not be claimed, and exact-message approval is still required. | Phase 1 research labeling; Phase 2 send guard |
+| O06 | **Resolved 2026-12-04:** any reply ends automated follow-ups; “not now” requires a new separately approved action; generic “not interested” closes that role/contact thread; explicit “do not contact” is a permanent person-level block. | Phase 2 |
+| O07 | **Resolved 2026-12-04:** usability rubric accepted as above. The 25-job/25-valid-output/zero-invention Phase 0 gate remains distinct from Phase 1's ≥80% usable-draft target and 50%+ unedited-approval metric. | Phase 0 fixture and Phase 1 evaluation |
 | O08 | Screenshot shows ₹12,150.00 on 2026-12-02; expiry, grant vs purchased balance, available Token Factory usage, model IDs/rates, provider limits/terms and other free tiers still unverified. | Cloud activation |
 | O09 | Exact external access and retention/deletion policy, recipient jurisdiction, privacy notice, and OAuth consent configuration: not specified. | Phase 2 |
 | O10 | Whether “Instinct/Instantly” refers to a tool at all: unknown; no integration in MVP. | No MVP block |

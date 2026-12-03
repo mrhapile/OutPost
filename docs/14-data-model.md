@@ -12,8 +12,8 @@ Status: logical contract, not a deployed schema. Use UUID primary keys, UTC time
 | `email_threads` | initial draft, Gmail thread/message IDs, received/reply state, classification, follow-up count | Gmail IDs unique where present; unknown send state explicit. |
 | `usage_ledger` | call ID, provider/model, tokens, estimated/actual charge, currency, status, timestamp | Append-only; reservations and reconciliation enforce cap. |
 | `audit_logs` | actor, action, entity/version, time, input/output hashes, outcome | Append-only for agents; avoid storing secret/full personal payload. |
-| `approval_events` (additional) | owner, draft/version, sender, recipient, action, exact digest, time, policy version | Unique immutable authorization, never transferable. |
-| `delivery_attempts` (additional) | approval, unique action key, state, Gmail marker/IDs, attempted/reconciled time | Uniqueness and outbox recovery; `unknown` not retryable blind. |
+| `approval_events` (required by accepted P04) | owner, draft/version, sender, recipient, action, exact digest, time, policy version | Unique immutable authorization, never transferable. |
+| `delivery_attempts` (required by accepted P04) | approval, unique action key, state, Gmail marker/IDs, attempted/reconciled time | Uniqueness and outbox recovery; `unknown` not retryable blind. |
 | `source_registry` (additional or config) | source policy, endpoint, terms check, cadence, health | Disable prohibited or failing sources. |
 | `suppression_events` (additional or contact history) | scope, reason, evidence, effective time | Contact and company blocks survive draft deletion. |
 | `pipeline_runs` (additional) | owner, run ID, graph/contract version, profile/preference snapshot references, status, start/end, lease, summary | Unique run ID; lease prevents overlapping runs; terminal/partial status is explicit. |

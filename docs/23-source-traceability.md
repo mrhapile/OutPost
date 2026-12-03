@@ -25,15 +25,15 @@ Source PDFs are identified by title and page/section. This map links their conse
 | Playbook p.2 §§4–7 | Outreach priority, incident handling, metrics, month plan | 05, 18, 21, 22 | T06–T10, phase gates |
 | Playbook p.3 §8 | First-email review checklist | 20, 21 | Human review rubric |
 
-## Explicit conflicts / unresolved source claims
+## Resolved conflicts and remaining source claims
 
-- `role + contact + date` is not a 30-day guard: O04 and T05.
-- “Any reply stops” vs “check back in [month]”: P03/O06, new action needs approval.
-- Eight tables omit explicit immutable approvals/delivery attempts: P04, `14-data-model.md`.
-- Guessed email vs no invented address: P02/O05.
-- 98% of 25 means 25/25: P05/O07.
-- Overview diagram includes Gmail alerts/calendar while feature phases put them in P2: P06.
-- Mode-600 key-file setup vs keychain/hosted secrets: P07.
+- `role + contact + date` is not a 30-day guard: resolved by accepted O04; T05 covers the guard.
+- “Any reply stops” vs “check back in [month]”: accepted P03 makes a later check-in a new approved action; accepted O06 closes the generic-decline role/contact thread, while only explicit “do not contact” creates a permanent person-level block.
+- Eight tables omit explicit immutable approvals/delivery attempts: resolved by accepted P04; `14-data-model.md` requires both records.
+- Guessed email vs no invented address: accepted P02/O05 distinguishes `owner_confirmed_guess` from `verified_public`; implementation remains pending.
+- 98% of 25 means 25/25: accepted P05; O07 separately defines human usability scoring and keeps it distinct from schema validity and unedited approval.
+- Overview diagram includes Gmail alerts/calendar while feature phases put them in P2: resolved by accepted P06.
+- Mode-600 key-file setup vs keychain/hosted secrets: resolved by accepted P07; operational setup remains pending.
 - Phase 1 80% usable and weekly 50% approved unedited are different measures: `22-metrics-and-review.md`.
 - Models, costs, quotas, free terms, region and credit lifetime are unverified: O08.
 - PDF name, sender and project examples are not confirmed owner data: O01–O03.
