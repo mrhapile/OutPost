@@ -3,4 +3,4 @@ OutPost is a personal AI outreach team that finds openings, researches companies
 
 ## Documentation
 
-The [documentation index](docs/README.md) links the original 23 PDF-derived specifications, detailed phase plan, and owner-requested lead and freelance additions. This repository currently contains documentation, not a working application. Critical owner and provider decisions remain open before implementation.
+The [documentation index](docs/README.md) links the original 23 PDF-derived specifications, detailed phase plan, and owner-requested lead and freelance additions. A Next.js starter scaffold exists under `apps/web/`; OutPost workflows are not implemented. Critical owner and provider decisions remain open before product implementation.

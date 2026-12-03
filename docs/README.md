@@ -1,6 +1,6 @@
 # OutPost documentation
 
-Start with [the documentation plan](00-documentation-plan.md). It lists the drafted Markdown specifications, their source material, writing order, and the completion gate. Decision A01 and its canonical deterministic pipeline contract are in [the decision log](01-decision-log.md) and [job contracts](15-api-and-job-contracts.md). The drafts still contain open decisions; no product code has been started.
+Start with [the documentation plan](00-documentation-plan.md). It lists the drafted Markdown specifications, their source material, writing order, and the completion gate. Decision A01 and its canonical deterministic pipeline contract are in [the decision log](01-decision-log.md) and [job contracts](15-api-and-job-contracts.md). A Next.js starter scaffold now exists, but no OutPost product behavior is implemented and critical decisions remain open.
 
 The root [AGENTS.md](../AGENTS.md) contains project instructions and session handoff guidance.
 
@@ -25,7 +25,7 @@ The documentation gate remains open until the owner confirms critical profile, o
 
 The [detailed build plan](24-phase-by-phase-build-plan.md) breaks Phases 0–4 into ordered work packages, dependencies and exit tests. It is a plan, not implementation status.
 
-Use the [implementation checklist](27-build-checklist.md) to track each phase gate, deliverable, and evidence item. All items begin unchecked; checking an item requires recorded evidence.
+Use the [implementation checklist](27-build-checklist.md) to track each phase gate, deliverable, and evidence item. Phase 0 has started with local setup scaffolding and preliminary public documentation checks; checklist items still require their stated evidence before they can be marked complete.
 
 ## Owner-requested additions
 

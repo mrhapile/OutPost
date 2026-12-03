@@ -1,6 +1,21 @@
 # OutPost implementation checklist
 
-**Status:** planning checklist only; every implementation item is unchecked. This document operationalizes `24-phase-by-phase-build-plan.md`; it does not report completed product behavior. Architecture decision A01 in `01-decision-log.md` and the worker contracts in `15-api-and-job-contracts.md` govern every phase.
+**Status:** Phase 0 has started. The Next.js starter scaffold exists, but no OutPost product behavior is implemented. Public documentation checks are recorded in `18-deployment-and-operations.md`; account-specific checks and owner decisions remain blocked. This document operationalizes `24-phase-by-phase-build-plan.md`. Architecture decision A01 in `01-decision-log.md` and the worker contracts in `15-api-and-job-contracts.md` govern every phase.
+
+## Phase 0 execution ledger
+
+Updated 2026-12-04. A checkbox below is marked only when its stated evidence exists. “In progress” is not completion evidence.
+
+| Package | Status | Current evidence / blocker | Next action |
+| --- | --- | --- | --- |
+| P0.1 Owner and scope | In progress | User confirmed Akash Anand remains the intended project owner. His role preferences, profile facts, availability, stipend preference, outreach cap, and blocklist still need confirmation; sender account ownership remains unverified. | Collect owner-specific profile/preferences and verify the designated sender account owner separately. |
+| P0.2 Critical policy | Blocked | P01–P07 remain proposals; O04–O07 remain open. | Obtain owner's accept/reject/replace decisions and record them in `01-decision-log.md`. |
+| P0.3 Source/provider audit | In progress | Public documentation review recorded in `18-deployment-and-operations.md`. Greenhouse offers a public read endpoint, subject to rate limits; this does not select it as the adapter. Public plan details are not account-specific verification. | Confirm source choice, inspect intended service dashboards/accounts, confirm terms and quotas, and record provider/model/cost evidence. |
+| P0.4 Repo/environment | In progress | A02 records owner approval for the local stack. The Next.js 16.5.0 starter and npm lockfile exist under `apps/web/`. User reports Node `26.13.0` is installed. Python `3.14.10` installation failed because uv could not find that managed interpreter; upgrade uv and retry. The Python runner manifest/lockfile and reproducible setup instructions remain pending. Deployment services remain unverified. | Upgrade uv with Homebrew, install Python `3.14.10`, verify it, then initialize and lock the runner and document local start/rollback. |
+| P0.5 Evaluation fixture | Blocked | No source has been selected and O07 does not fix the sample/rubric. | After P0.1/P0.2/P0.3, select sourced roles, define rubric and version immutable fixtures. |
+| P0.6 Provider benchmark | Blocked | No route, model, account balance/expiry, budget reservation, or benchmark fixture is verified. No provider calls made. | After P0.3/P0.5, confirm the no-cash cap and run bounded tests only on an approved route. |
+
+No external outreach, scheduling, or paid provider call has occurred. The generated Next.js starter is scaffolding only; it does not implement OutPost behavior.
 
 ## How to use this checklist
 
@@ -30,7 +45,8 @@
 
 ### P0.1 — Owner facts and scope
 
-- [ ] Confirm the project owner and intended account owner from `01-decision-log.md`.
+- [x] Confirm the project owner from `01-decision-log.md` (Akash Anand).
+- [ ] Verify the intended sender account owner separately from the designated sender address and OAuth status.
 - [ ] Verify degree, year, skills, projects, public links, and factual bases; mark missing facts as unknown.
 - [ ] Record target internship roles, location/remote preference, weekly hours, start date, blackout dates, stipend preference, weekly outreach cap, and blocklist.
 - [ ] Verify sender address designation separately from Gmail account ownership and OAuth status.
@@ -67,13 +83,13 @@
 
 ### P0.4 — Repository and environment
 
-- [ ] Confirm the stack and package layout against `18-deployment-and-operations.md`; record exact runtime versions.
+- [x] Confirm the stack and package layout against `18-deployment-and-operations.md`; record exact runtime versions.
 - [ ] Establish local, CI/test, and production environment separation.
 - [ ] Establish keychain/local-secret and hosted-secret procedures; confirm ignored local secret files cannot enter Git.
-- [ ] Choose dependency lockfile strategy and CI checks.
+- [ ] Choose CI checks; npm lockfile strategy is in use for `apps/web/`, and uv is planned for `runner/`.
 - [ ] Define migration naming, up/down/rollback approach, and disposable local/test database setup.
-- [ ] Create the initial project skeleton only after the stack is decided.
-- [ ] Keep the scheduler, Gmail send, calendar-write, and paid-provider features disabled by default.
+- [x] Create the initial project skeleton only after the stack is decided.
+- [x] Keep the scheduler, Gmail send, calendar-write, and paid-provider features disabled by default in the local environment template.
 
 **Suggested locations, subject to P0.4 confirmation:**
 

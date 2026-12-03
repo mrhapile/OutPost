@@ -1,6 +1,6 @@
 # OutPost phase-by-phase build plan
 
-**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02 and owner-approved architecture decision A01 on 2026-12-04. Product implementation has not begun. The documentation gate in `00-documentation-plan.md` remains open until critical owner decisions are accepted. The week ranges from the source PDF are rough planning estimates, not deadlines.
+**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02 and owner-approved architecture decision A01 on 2026-12-04. Phase 0 local scaffolding has started; OutPost product behavior has not been implemented. The documentation gate in `00-documentation-plan.md` remains open until critical owner decisions are accepted. The week ranges from the source PDF are rough planning estimates, not deadlines.
 
 ## How to use this plan
 
