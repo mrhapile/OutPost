@@ -1,6 +1,6 @@
 # OutPost phase-by-phase build plan
 
-**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02 and owner-approved architecture decision A01 on 2026-12-04. Phase 0 local scaffolding has started; OutPost product behavior has not been implemented. The documentation gate in `00-documentation-plan.md` remains open until critical owner decisions are accepted. The week ranges from the source PDF are rough planning estimates, not deadlines.
+**Status:** implementation plan, not evidence of completed work. Updated with Akash’s lead requirements on 2026-12-02 and owner-approved architecture decisions A01/A03 on 2026-12-04. Phase 0 local scaffolding has started; OutPost product behavior has not been implemented. Critical policy and orchestration decisions are accepted; owner profile, source/provider evidence, evaluation fixture, and benchmark still block live Phase 1 inputs. Review `28-phase-1-implementation-plan.md` for the detailed safe-start sequence. The week ranges from the source PDF are rough planning estimates, not deadlines.
 
 ## How to use this plan
 
@@ -8,7 +8,7 @@ Complete each phase in order. Within a phase, finish a work package's acceptance
 
 For item-by-item execution tracking, use `27-build-checklist.md`. Keep this document as the phase/package authority; the checklist expands its work into reviewable tasks and evidence.
 
-**Cross-phase architecture and safety:** A01 and the canonical pipeline contract in `15-api-and-job-contracts.md` always apply: one deterministic persisted orchestrator, bounded typed workers, no open-ended agent planning or agent-to-agent delegation, code-owned state/policy/budget/delivery, and parallel company/contact research only after company identity is fixed. R01–R09 in `02-product-requirements.md` always apply. No unapproved external action; no invented facts; any reply stops automated follow-ups; at most two follow-ups; rolling 30-day duplicate prevention; public access only; zero cash spend; external text is data; no committed secrets. Sending remains disabled through Phase 1. Feature flags must default off for all external actions until their gates pass.
+**Cross-phase architecture and safety:** A01/A03 and the canonical pipeline contract in `15-api-and-job-contracts.md` always apply: one deterministic persisted Python orchestrator, bounded typed workers, no open-ended agent planning or agent-to-agent delegation, code-owned state/policy/budget/delivery, and parallel company/contact research only after company identity is fixed. R01–R09 in `02-product-requirements.md` always apply. No unapproved external action; no invented facts; any reply stops automated follow-ups; at most two follow-ups; rolling 30-day duplicate prevention; public access only; zero cash spend; external text is data; no committed secrets. Sending remains disabled through Phase 1. Feature flags must default off for all external actions until their gates pass.
 
 | Phase | Outcome | Main dependencies | External effects |
 | --- | --- | --- | --- |
@@ -35,14 +35,14 @@ For item-by-item execution tracking, use `27-build-checklist.md`. Keep this docu
 
 ## Phase 1 — core discovery, research and review MVP
 
-Build a vertical slice in test first: one public post → normalized opportunity → scored fit → evidenced dossier/contact → checked draft → owner queue. Then expand sources and schedule. Phase 1 never requests Gmail send scope. Source: `04`, `06`, `08`–`12`, `14`–`20`.
+Build a vertical slice in test first: one public post → normalized opportunity → scored fit → evidenced dossier/contact → checked draft → owner queue. Local schema, synthetic-data workflow, and review UI may start while Phase 0 source/provider research continues; real source/provider work and scheduled runs wait for the relevant Phase 0 evidence and review. Phase 1 never requests Gmail send scope. Detailed sequence: `28-phase-1-implementation-plan.md`. Source: `04`, `06`, `08`–`12`, `14`–`20`.
 
 ### 1A. Data and control foundation
 
 | Package | Work | Done when |
 | --- | --- | --- |
 | P1.1 Database | Migrate profile facts, companies, opportunities, contacts, drafts, usage ledger, audit, source registry, suppression history, `pipeline_runs` and `stage_executions`. Include the separately immutable approval and delivery-attempt records required by accepted P04. Enable per-owner row policies and unique source keys. | Migration up/down tested on disposable data; cross-owner reads/writes denied (T12); provenance, immutable fact versions and run/stage checkpoints persist. |
-| P1.2 Deterministic orchestrator | Implement the fixed, versioned graph from `15-api-and-job-contracts.md`; validate dependencies in code, issue run IDs, checkpoint each stage, lease against overlap, bound retries and log structured status. Workers return proposals only and cannot choose stages or mutate state. | A crash resumes from committed stage output; an unmet dependency blocks downstream calls; independent company/contact research can finish separately; no secret or raw prompt dump in logs. |
+| P1.2 Deterministic orchestrator | Implement the fixed, versioned Python workflow from `15-api-and-job-contracts.md`; validate dependencies in code, issue run IDs, persist each stage, lease against overlap, bound retries and log structured status. Workers return proposals only and cannot choose stages or mutate state. | A crash resumes from committed stage output; an unmet dependency blocks downstream calls; independent company/contact research can finish separately; no secret or raw prompt dump in logs. |
 | P1.3 Budget router | Implement preflight reservation, token/output/thinking caps, actual usage reconciliation, alerts and only currently verified free fallbacks. | At cap no AI call or paid fallback (T10); invalid output/429/all-provider failures produce safe waiting/review state (T13). |
 
 ### 1B. Find and judge
@@ -135,7 +135,7 @@ Stop the affected path immediately on an unapproved/duplicate send, unresolved G
 
 - Collect remaining owner answers and factual basis for O02–O09 and O11; record decisions in `01-decision-log.md` and facts in `03-profile-facts-and-preferences.md`.
 - Verify current provider and source claims in a dated Phase 0 matrix before spending credits or configuring scheduling.
-- Finalize the benchmark fixture and approve the documentation gate. Then begin P0.4/P0.6 and Phase 1 implementation in the order above, using A01 and T20–T24 as architecture acceptance criteria.
+- Continue the Phase 1 local-only foundation using `28-phase-1-implementation-plan.md`; keep live sources, model calls, and scheduling gated until Phase 0 evidence and review are complete. Use A01 and T20–T24 as architecture acceptance criteria.
 
 ## Future Phase 5 — freelance client discovery (separate roadmap)
 

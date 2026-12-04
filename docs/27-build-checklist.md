@@ -1,6 +1,6 @@
 # OutPost implementation checklist
 
-**Status:** Phase 0 has started. The Next.js starter scaffold exists, but no OutPost product behavior is implemented. Public documentation checks are recorded in `18-deployment-and-operations.md`; account-specific checks and owner decisions remain blocked. This document operationalizes `24-phase-by-phase-build-plan.md`. Architecture decision A01 in `01-decision-log.md` and the worker contracts in `15-api-and-job-contracts.md` govern every phase.
+**Status:** Phase 0 has started. The Next.js starter scaffold exists, but no OutPost product behavior is implemented. Public documentation checks are recorded in `18-deployment-and-operations.md`; account-specific checks and owner decisions remain blocked. This document operationalizes `24-phase-by-phase-build-plan.md`; detailed Phase 1 sequence and package prerequisites are in `28-phase-1-implementation-plan.md`. Architecture decision A01 in `01-decision-log.md` and the worker contracts in `15-api-and-job-contracts.md` govern every phase.
 
 ## Phase 0 execution ledger
 
@@ -10,8 +10,8 @@ Updated 2026-12-04. A checkbox below is marked only when its stated evidence exi
 | --- | --- | --- | --- |
 | P0.1 Owner and scope | In progress | User confirmed Akash Anand remains the intended project owner. His role preferences, profile facts, availability, stipend preference, outreach cap, and blocklist still need confirmation; sender account ownership remains unverified. | Collect owner-specific profile/preferences and verify the designated sender account owner separately. |
 | P0.2 Critical policy | Verified | Owner accepted P01–P07 and resolved O04–O07, including generic-decline scope and the human usability rubric. | Carry these decisions into fixture cases, contracts, and implementation; reopen only by explicit owner change. |
-| P0.3 Source/provider audit | In progress | Public documentation review recorded in `18-deployment-and-operations.md`. Greenhouse offers a public read endpoint, subject to rate limits; this does not select it as the adapter. Public plan details are not account-specific verification. | Confirm source choice, inspect intended service dashboards/accounts, confirm terms and quotas, and record provider/model/cost evidence. |
-| P0.4 Repo/environment | In progress | A02 records owner approval for local stack. Next.js/npm and Python/uv lockfiles exist; Python `3.14.10` resolves in the runner. Environment/CI/secrets/migration policies are now documented. User reports Node `26.13.0`, while this execution shell still reports `26.7.0`; no hosted environments, CI, or migration have been configured. | Align Node in the execution environment and verify clean local setup; configure isolated test environment and CI after account quota review; validate migration procedure on disposable data. |
+| P0.3 Source/provider audit | In progress | Research review is recorded in `18-deployment-and-operations.md`. Ashby and Greenhouse remain watchlist candidates pending target roles, geographies, and employer coverage; JarvisLabs remains unverified at account level. Public plan/provider documentation is not account-specific evidence. | Confirm target scope and source choice; inspect intended provider/service dashboards; record terms, quotas, balance/expiry, billing controls, and approved model/cost evidence. |
+| P0.4 Repo/environment | In progress | A02 records owner approval for local stack; A03 selects plain Python. Next.js/npm and Python/uv lockfiles exist; Python `3.14.10` resolves in the runner. `.nvmrc` is updated to Node `26.13.1`; user reported `26.13.0` and this execution shell previously reported `26.7.0`. Docker CLI was present but its engine was not running when checked. No hosted environments, CI, or migrations have been configured. | Align Node to `26.13.1`; start a Docker-compatible runtime; verify local Supabase start/status and clean local setup. Configure CI only after account quota review; rehearse migration procedure on disposable data. |
 | P0.5 Evaluation fixture | Blocked | The owner accepted 25 sourced jobs, 25/25 schema-valid outputs, zero invented facts, and the O07 human usability rubric. No source or target profile is selected. | After P0.1/P0.3, select sourced roles and version immutable fixtures with the accepted rubric. |
 | P0.6 Provider benchmark | Blocked | No route, model, account balance/expiry, budget reservation, or benchmark fixture is verified. No provider calls made. | After P0.3/P0.5, confirm the no-cash cap and run bounded tests only on an approved route. |
 
@@ -27,7 +27,7 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 ## Always-on constraints
 
-- [ ] One deterministic, persisted orchestrator controls the versioned graph and stage transitions.
+- [ ] One deterministic, persisted Python orchestrator controls the fixed workflow and stage transitions; `pipeline_runs` and `stage_executions` are its durable progress state.
 - [ ] AI workers receive bounded typed inputs and return typed proposals; no open-ended planning, free-form worker chat, or direct worker-to-worker delegation.
 - [ ] Code owns source access, filtering, deduplication, evidence validation, policy, budgets, persistence, approval, and delivery.
 - [ ] Only normalized-company research and contact research may run concurrently; downstream work waits for committed dependencies.
@@ -143,13 +143,13 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 ### P1.2 — Deterministic orchestrator
 
-- [ ] Implement the fixed, versioned graph from `15-api-and-job-contracts.md` in a manual-run mode.
+- [ ] Implement the fixed, versioned Python workflow from `15-api-and-job-contracts.md` in a manual-run mode.
 - [ ] Validate dependencies in code; reject an out-of-order or unknown stage.
-- [ ] Persist a run ID, graph version, stage key/version, input digest, attempt, status, timestamps, and output reference.
+- [ ] Persist a run ID, workflow version, stage key/version, input digest, attempt, status, timestamps, and output reference.
 - [ ] Checkpoint each completed stage and resume from committed output after a later stage fails.
 - [ ] Add a database lease to prevent overlapping runs.
 - [ ] Keep source fetching, filters, policies, budget, state transitions, and delivery in code.
-- [ ] Use fake AI workers first; prove the stage graph without provider credentials.
+- [ ] Use fake AI workers first; prove stage dependencies without provider credentials.
 - [ ] Ensure stage failures remain isolated and mark dependent work blocked/partial.
 
 **Evidence:** local manual run demonstrates dependency enforcement, independent checkpoint recovery, and no unauthorized worker capabilities.
@@ -307,13 +307,12 @@ No external outreach, scheduling, or paid provider call has occurred. The genera
 
 ## First work sequence
 
-1. Collect Akash's profile and internship preferences; update `03-profile-facts-and-preferences.md`.
-2. Translate the accepted O06 reply rules and O07 usability rubric into fixture cases and a scoring form.
-3. When ready, select a public source and AI route, then verify account-specific access, terms, quotas and costs before any call.
-4. Align the Node runtime; establish isolated environments and CI after account quota review; validate migration/recovery steps on disposable data.
-5. Prepare the benchmark fixtures before any model-dependent implementation.
-6. After all Phase 0 evidence and owner review, start with P1.1 schema and P1.2 manual deterministic runner; prove those stages with fake inputs before connecting live sources or models.
-7. Add one source adapter and proceed through P1.5–P1.8 to produce the first review-only draft.
-8. Add scheduling only after the manual path meets Phase 1 exit criteria. Keep all Phase 2 integrations disabled.
+1. Align Node, confirm a Docker-compatible runtime, and follow the local-only sequence in `28-phase-1-implementation-plan.md`.
+2. Start P1.1 schema, then P1.2 typed contracts and the plain-Python workflow with synthetic fixtures/fake adapters; build the review-only UI against local Supabase. Fake mode verifies contracts, failure handling, persistence, and safety without relying on unverified real sources or consuming provider credits.
+3. Collect Akash's profile/preferences and translate accepted O06/O07 rules into evaluation fixtures as those inputs become available.
+4. Select a public source and AI route; verify account-specific access, terms, quotas and costs before any external call.
+5. Build the 25-job fixture and run the bounded benchmark only after source/provider verification and owner review.
+6. Add the live source adapter and provider behind separate explicit configuration only after their gates pass; keep send, mail and calendar disabled throughout Phase 1.
+7. Complete the end-to-end review-only evidence; only after Phase 0 exit and manual-pilot review, consider read-only 6–12-hour polling under P1.9. Keep synthetic/fake mode as the default.
 
 For package-level scope, dependency notes, and exit demonstrations, see `24-phase-by-phase-build-plan.md`. This checklist is not evidence that any phase or product feature has been implemented.

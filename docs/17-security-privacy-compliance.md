@@ -10,7 +10,7 @@ Workers receive task-specific capability sets and immutable input packets. No wo
 
 ## Access and secrets
 
-Owner UI requires authenticated session and per-owner database row policies. Background runner uses separate service identity; browser receives no service role key. Start Gmail with read-only scope in Phase 2 and request compose/send only for an explicit sending activation after safety tests and owner authorization. Calendar free/busy and event creation are separate permissions. Store tokens in hosted secret settings and local keychain; redact emails/headers in routine logs and rotate keys on schedule or incident. Least privilege applies to source access, database, CI and deployments.
+Owner UI requires an authenticated session and per-owner database row policies. The research report proposes forwarding a short-lived owner JWT from the authenticated Next.js server to the internal manual runner so Supabase RLS evaluates the owner context; a restricted runner database role is a separate proposal for future scheduled execution. Validate either pattern against the actual local Supabase policies before choosing it. A shared role that can set an `owner_id` session variable is not, by itself, a security boundary against a compromised runner. The browser and model workers must never receive a service-role key. Gmail read scopes remain Phase 2; request compose/send only for an explicit sending activation after safety tests and owner authorization. Calendar free/busy and event creation are separate permissions. Store tokens in hosted secret settings and local keychain; redact emails/headers in routine logs and rotate keys on schedule or incident. Least privilege applies to source access, database, CI and deployments.
 
 ## Personal data and opt-out
 

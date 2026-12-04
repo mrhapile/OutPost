@@ -8,6 +8,12 @@ Status: working specification, updated 2026-12-04. `Accepted from source` means 
 | --- | --- | --- | --- | --- |
 | A01 | Use one deterministic, persisted pipeline orchestrator with bounded, typed AI workers for triage, research summarization, drafting, and quality critique. No open-ended agent planning or agent-to-agent delegation. Public source retrieval, filtering, deduplication, policy enforcement, state changes, budgets, approvals, and delivery remain code-owned. Run company research and contact research in parallel only after company identity is normalized; draft and QA remain dependency-gated. AI workers cannot approve or send. | Autonomous supervisor that plans/dispatches agents; free-form agent collaboration; fully sequential workers. | The workflow is auditable and resumable; only independent work is parallelized. The exact approval and no-invented-facts rules remain enforced outside model judgment. This is a design decision, not implementation status. | `15`, `14`, `16`–`19`, `24`; behavior references in `06`, `09`–`12`, `20` |
 
+## Owner-confirmed Phase 1 implementation decision (2026-12-04)
+
+| ID | Decision | Alternatives considered | Reason and consequence | Affected documents |
+| --- | --- | --- | --- | --- |
+| A03 | Implement the fixed pipeline as plain deterministic Python using `asyncio` and typed contracts; do not add LangChain or LangGraph for the current MVP. Keep persisted run/stage state in OutPost's own tables. Revisit only if workflow requirements become materially more dynamic. | LangGraph directly; LangChain plus LangGraph. | The current workflow is known and bounded, while OutPost already owns durable run/stage state. A framework checkpoint layer would duplicate persistence without a demonstrated need. This is an owner-approved implementation direction, not evidence that the runner exists. | `15`, `16`, `18`, `19`, `24`, `27`, `28` |
+
 ## Owner-confirmed Phase 0 setup decision (2026-12-04)
 
 | ID | Decision | Alternatives considered | Reason and consequence | Affected documents |

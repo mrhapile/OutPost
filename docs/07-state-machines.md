@@ -6,7 +6,7 @@ The deterministic orchestrator and worker dependencies are defined in `15-api-an
 
 | Entity | States | Invariant |
 | --- | --- | --- |
-| Pipeline run | `queued → running → completed/partial/failed/cancelled` | One run ID, versioned graph and bounded lease; overlapping scheduled runs are prevented. |
+| Pipeline run | `queued → running → completed/partial/failed/cancelled` | One run ID, versioned Python workflow and bounded lease; overlapping scheduled runs are prevented. |
 | Stage execution | `blocked → pending → running → completed/failed/retryable/needs_human/skipped` | Required dependencies must have committed results before execution; completed outputs are immutable and addressable by stage/version/input digest. |
 
 A partial stage failure does not erase successful independent results. Retry only the failed/retryable stage after revalidating its inputs; downstream stages remain blocked until dependencies are satisfied. Unknown external side effects use explicit reconciliation states rather than ordinary retry.

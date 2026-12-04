@@ -1,12 +1,12 @@
 # Pipeline architecture and job contracts
 
-Status: accepted architecture decision A01, recorded 2026-12-04. This is a design specification, not implemented behavior. The canonical workflow is a deterministic, persisted pipeline with bounded workers. It does not use open-ended agent planning, shared conversational memory, or agent-to-agent delegation.
+Status: accepted architecture decisions A01 and A03, recorded 2026-12-04. This is a design specification, not implemented behavior. The canonical workflow is a deterministic, persisted Python pipeline with bounded workers. It does not use open-ended agent planning, shared conversational memory, agent-to-agent delegation, LangChain, or LangGraph.
 
 ## Architecture decision
 
-One code-owned orchestrator controls the graph, stage order, permissions, retries, checkpoints, budget reservations, and state transitions. AI workers receive only the typed input needed for one task and return typed proposals. They cannot choose or skip stages, mutate policy, change owner preferences, approve content, send messages, or edit audit history.
+One code-owned Python orchestrator controls the fixed stage order, permissions, retries, checkpoints, budget reservations, and state transitions. `asyncio` may run independent company/contact research concurrently after company identity is normalized. AI workers receive only the typed input needed for one task and return typed proposals. They cannot choose or skip stages, mutate policy, change owner preferences, approve content, send messages, or edit audit history.
 
-The graph is stable and validated in code. A model cannot generate or alter a `PipelinePlan`. The owner may tune approved configuration values, but those values are validated and versioned before a run. Every run records the graph/version and stage outcomes.
+The workflow is stable and validated in code. A model cannot generate or alter a `PipelinePlan`. The owner may tune approved configuration values, but those values are validated and versioned before a run. Every run records the workflow/version and stage outcomes.
 
 ```mermaid
 flowchart TD
@@ -40,7 +40,7 @@ An AI worker has no direct source-network tools unless a future decision explici
 
 ## Dependencies, concurrency, and checkpoints
 
-Dependencies are enforced by the orchestrator, not inferred from worker prompts. The supported dependency sequence is:
+Dependencies are enforced by the orchestrator, not inferred from worker prompts. `pipeline_runs` and `stage_executions` are the sole durable workflow checkpoint and progress mechanism; there is no separate framework checkpoint store. The supported dependency sequence is:
 
 1. Normalize and deduplicate before triage.
 2. Run company research and contact research concurrently only after canonical company identity is known.
@@ -81,4 +81,4 @@ All mutations log actor, time, entity/version, result, and idempotency key. Run 
 - **Run everything sequentially:** rejected as unnecessary latency. Only company research and contact research have independent inputs; parallelize this pair after company identity is fixed.
 - **Agent manager as final safety authority:** rejected. A model-based critic may catch quality issues, but code enforces invariants and the owner approves exact outbound actions.
 
-See `01-decision-log.md` A01 for the accepted owner decision, `14-data-model.md` for durable run/stage persistence, and `16-ai-and-cost-controls.md` for per-stage provider and budget rules. Source lineage: System Design §§3–10; MVP §§1–5; Goals §3.
+See `01-decision-log.md` A01 and A03 for accepted owner decisions, `14-data-model.md` for durable run/stage persistence, and `16-ai-and-cost-controls.md` for per-stage provider and budget rules. Source lineage: System Design §§3–10; MVP §§1–5; Goals §3.
